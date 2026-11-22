@@ -2,6 +2,7 @@ extends Area2D
 
 var mushroom_id: String = ""
 var mushroom_type: String = "common"
+var mushroom_rarity: String = "common"
 var already_collected: bool = false
 
 @onready var pickup_sound: AudioStreamPlayer2D = $collectsound
@@ -18,7 +19,7 @@ func _on_body_entered(body: Node2D) -> void:
 		
 	already_collected = true
 	
-	MushroomManager.collected_mushroom(mushroom_id, mushroom_type)
+	MushroomManager.collect_mushroom(mushroom_id, mushroom_type, mushroom_rarity)
 	
 	hide()
 	$CollisionShape2D.set_deferred("disabled", true)
@@ -30,8 +31,8 @@ func _on_body_entered(body: Node2D) -> void:
 		queue_free()
 
 func set_mushroom_variant(variant_index: int) -> void:
-	var column = variant_index & 8
-	var row = variant_index / 8
+	var column = variant_index % 8
+	var row = variant_index >> 3
 	
 	$Sprite2D.region_enabled = true
 	$Sprite2D.region_rect = Rect2(column * 16, row * 16, 16, 16)

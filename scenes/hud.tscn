@@ -2,6 +2,8 @@
 
 [ext_resource type="FontFile" uid="uid://dws2fbb3c5a6k" path="res://assets/images/font/PixelifySans-Bold.otf" id="1_ahhtf"]
 [ext_resource type="Script" uid="uid://1khnuuldcqni" path="res://scripts/hud.gd" id="1_oo0fn"]
+[ext_resource type="FontFile" uid="uid://i0n1pvosvr2c" path="res://assets/images/font/MagicSchoolOne.ttf" id="3_5ysmq"]
+[ext_resource type="Texture2D" uid="uid://c3qdspgl41hhw" path="res://assets/images/inventory/UI_TravelBook_Spritesheet01a.png" id="3_6fi6k"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ahhtf"]
 bg_color = Color(0.5294118, 0.14117648, 0.5294118, 0.26666668)
@@ -51,6 +53,98 @@ corner_radius_top_right = 4
 corner_radius_bottom_right = 4
 corner_radius_bottom_left = 4
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_uo2fv"]
+atlas = ExtResource("3_6fi6k")
+region = Rect2(64, 32, 224, 160)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_uo2fv"]
+bg_color = Color(0.8352941, 0.5176471, 0, 0.63529414)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_047uy"]
+bg_color = Color(0.8352941, 0.5176471, 0, 0.63529414)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5pdws"]
+bg_color = Color(0.8352941, 0.5176471, 0, 0.63529414)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6fi6k"]
+atlas = ExtResource("3_6fi6k")
+region = Rect2(64, 288, 32, 32)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hd3ao"]
+bg_color = Color(0.7176471, 0.35686275, 0.37254903, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.83477074, 0.518112, 3.85046e-07, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0i1j5"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.8352941, 0.5176471, 0, 0.63529414)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mphia"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.8352941, 0.5176471, 0, 0.63529414)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0m4u7"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.8352941, 0.5176471, 0, 0.63529414)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
 [node name="hud" type="CanvasLayer" unique_id=145442079]
 script = ExtResource("1_oo0fn")
 
@@ -95,3 +189,178 @@ theme_override_styles/normal = SubResource("StyleBoxFlat_oo0fn")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_5ysmq")
 theme_override_styles/hover = SubResource("StyleBoxFlat_6fi6k")
 text = "continue"
+
+[node name="inventorypanel" type="Control" parent="." unique_id=1339694572]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 360.0
+offset_top = 90.0
+offset_right = 920.0
+offset_bottom = 650.0
+
+[node name="background" type="NinePatchRect" parent="inventorypanel" unique_id=1131899826]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -31.0
+offset_bottom = 11.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("AtlasTexture_uo2fv")
+patch_margin_left = 12
+patch_margin_top = 12
+patch_margin_right = 12
+patch_margin_bottom = 12
+
+[node name="titlebar" type="TextureRect" parent="inventorypanel" unique_id=2024140489]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="title" type="Label" parent="inventorypanel" unique_id=8268068]
+layout_mode = 0
+offset_left = 184.0
+offset_top = -49.0
+offset_right = 357.0
+offset_bottom = 54.0
+theme_override_fonts/font = ExtResource("3_5ysmq")
+theme_override_font_sizes/font_size = 70
+text = "inventory"
+
+[node name="closebutton" type="Button" parent="inventorypanel" unique_id=1379237704]
+layout_mode = 0
+offset_left = 248.0
+offset_top = 486.0
+offset_right = 309.0
+offset_bottom = 554.0
+theme_override_fonts/font = ExtResource("3_5ysmq")
+theme_override_font_sizes/font_size = 40
+theme_override_styles/normal = SubResource("StyleBoxFlat_uo2fv")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_047uy")
+theme_override_styles/hover = SubResource("StyleBoxFlat_5pdws")
+text = "close"
+
+[node name="mushroomgrid" type="GridContainer" parent="inventorypanel" unique_id=1215469547]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 50.0
+offset_right = 531.0
+offset_bottom = 437.0
+theme_override_constants/h_separation = 8
+theme_override_constants/v_separation = 8
+columns = 6
+
+[node name="slottemplate" type="TextureRect" parent="inventorypanel/mushroomgrid" unique_id=1180129956]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+size_flags_horizontal = 3
+texture = SubResource("AtlasTexture_6fi6k")
+expand_mode = 1
+
+[node name="mushroomicon" type="TextureRect" parent="inventorypanel/mushroomgrid/slottemplate" unique_id=30531936]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+stretch_mode = 5
+
+[node name="quantity" type="Label" parent="inventorypanel/mushroomgrid/slottemplate" unique_id=1005929380]
+layout_mode = 0
+offset_left = 35.0
+offset_top = 37.0
+offset_right = 75.0
+offset_bottom = 61.0
+theme_override_fonts/font = ExtResource("3_5ysmq")
+text = "0"
+horizontal_alignment = 2
+vertical_alignment = 2
+
+[node name="selectbutton" type="Button" parent="inventorypanel/mushroomgrid/slottemplate" unique_id=1376079738]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="mushroominfopanel" type="Panel" parent="inventorypanel" unique_id=387251228]
+z_index = 10
+layout_mode = 1
+anchors_preset = -1
+offset_left = 595.0
+offset_top = 129.0
+offset_right = 874.0
+offset_bottom = 408.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_hd3ao")
+
+[node name="mushroomname" type="Label" parent="inventorypanel/mushroominfopanel" unique_id=84188658]
+layout_mode = 1
+anchors_preset = -1
+offset_left = 61.0
+offset_top = 13.0
+offset_right = 219.0
+offset_bottom = 36.0
+theme_override_fonts/font = ExtResource("1_ahhtf")
+theme_override_font_sizes/font_size = 20
+text = "Mushroom Name"
+
+[node name="rarity" type="Label" parent="inventorypanel/mushroominfopanel" unique_id=2069872035]
+layout_mode = 1
+anchors_preset = -1
+offset_left = 26.0
+offset_top = 57.0
+offset_right = 150.0
+offset_bottom = 80.0
+theme_override_fonts/font = ExtResource("1_ahhtf")
+text = "Rarity: Common"
+
+[node name="description" type="Label" parent="inventorypanel/mushroominfopanel" unique_id=1347627286]
+custom_maximum_size = Vector2(0, 0)
+layout_mode = 1
+anchors_preset = -1
+offset_left = 14.0
+offset_top = 105.0
+offset_right = 556.0
+offset_bottom = 105.0
+theme_override_fonts/font = ExtResource("1_ahhtf")
+text = "A mysterious mushroom discovered growing throughout the forest."
+autowrap_mode = 2
+
+[node name="commonquantity" type="Label" parent="inventorypanel/mushroominfopanel" unique_id=133345049]
+layout_mode = 1
+anchors_preset = -1
+offset_left = 136.0
+offset_top = 197.0
+offset_right = 269.0
+offset_bottom = 220.0
+theme_override_fonts/font = ExtResource("1_ahhtf")
+text = "Common Owned: 0"
+
+[node name="rarequantity" type="Label" parent="inventorypanel/mushroominfopanel" unique_id=388995113]
+layout_mode = 1
+anchors_preset = -1
+offset_left = 11.0
+offset_top = 197.0
+offset_right = 120.0
+offset_bottom = 220.0
+theme_override_fonts/font = ExtResource("1_ahhtf")
+text = "Rare Owned: 0"
+
+[node name="closebutton" type="Button" parent="inventorypanel/mushroominfopanel" unique_id=952115268]
+layout_mode = 1
+anchors_preset = -1
+offset_left = 116.0
+offset_top = 229.0
+offset_right = 164.0
+offset_bottom = 271.0
+theme_override_fonts/font = ExtResource("3_5ysmq")
+theme_override_font_sizes/font_size = 23
+theme_override_styles/normal = SubResource("StyleBoxFlat_0i1j5")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_mphia")
+theme_override_styles/hover = SubResource("StyleBoxFlat_0m4u7")
+text = "close"
+
+[connection signal="pressed" from="inventorypanel/closebutton" to="." method="_on_closebutton_pressed"]

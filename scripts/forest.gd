@@ -4,7 +4,7 @@ extends Node2D
 @export var enemy_scenes: Array[PackedScene] = []
 
 @export_group("Random Encounters")
-@export_range(0.0, 1.0) var encounter_chance: float = 0.08
+@export_range(0.0, 1.0) var encounter_chance: float = 0.02
 @export var steps_between_checks: int = 8
 
 @export_group("Mushrooms")
@@ -100,7 +100,7 @@ func spawn_mushrooms() -> void:
 		
 		mushroom.global_position = ground.to_global(ground.map_to_local(cell))
 		mushroom.mushroom_id = mushroom_id
-		mushroom.mushroom_type = "common"
 		
 		var variant_index = rng.randi_range(0, 35)
 		mushroom.set_mushroom_variant(variant_index)
+		mushroom.mushroom_rarity = "rare" if rng.randf() < 0.20 else "common"
