@@ -936,7 +936,7 @@ gravity = Vector3(0, 0, 0)
 scale_min = 0.14999999
 scale_max = 0.39999998
 
-[node name="cat" type="CharacterBody2D" unique_id=2131195441]
+[node name="cat" type="CharacterBody2D" unique_id=2131195441 groups=["exploration_only"]]
 scale = Vector2(2, 2)
 script = ExtResource("1_ic5u8")
 

@@ -4,7 +4,7 @@ extends Node2D
 @export var enemy_scenes: Array[PackedScene] = []
 
 @export_group("Random Encounters")
-@export_range(0.0, 1.0) var encounter_chance: float = 0.02
+@export_range(0.0, 1.0) var encounter_chance: float = 0.04
 @export var steps_between_checks: int = 8
 
 @export_group("Mushrooms")
@@ -12,6 +12,13 @@ extends Node2D
 @export var mushroom_count: int = 15
 
 @onready var ground: TileMapLayer = $forest
+@onready var hud = get_node("../../hud")
+
+var night_modulate: CanvasModulate
+var original_night_color: Color
+
+var pending_enemy_scene: PackedScene
+const BATTLE_SCENE = preload("res://scenes/battle.tscn")
 
 var grass_cells: Array[Vector2i] = []
 
@@ -21,7 +28,16 @@ var encounter_active: bool = false
 
 func _ready():
 	randomize()
+	
 	player = get_tree().get_first_node_in_group("player")
+	hud.encounter_continue.connect(_on_encounter_continue)
+	
+	var darkness_nodes = get_tree().get_nodes_in_group("night_darkness")
+	
+	if not darkness_nodes.is_empty():
+		night_modulate = darkness_nodes[0]
+		original_night_color = night_modulate.color
+	
 	find_grass_tiles()
 	spawn_mushrooms()
 
@@ -63,11 +79,56 @@ func check_for_encounter():
 			start_encounter(selected_enemy)
 
 func start_encounter(enemy_scene: PackedScene):
-	print("Encounter enemy: ", enemy_scene.resource_path)
+	pending_enemy_scene = enemy_scene
+	
+		
+	var enemy_name = enemy_scene.resource_path.get_file().get_basename()
+	enemy_name = enemy_name.replace("_", " ").capitalize()
+	
+	hud.show_encounter(enemy_name)
 
 func finish_encounter():
 	encounter_active = false
 	steps_since_check = 0
+
+func _on_encounter_continue():
+	if pending_enemy_scene == null:
+		return
+		
+	var main = get_tree().current_scene
+	
+	main.get_node("levelroot").hide()
+	hud.hide()
+	
+	for character in get_tree().get_nodes_in_group("exploration_only"):
+		character.hide()
+		character.set_process(false)
+		character.set_physics_process(false)
+		
+	if night_modulate != null:
+		night_modulate.color = Color.WHITE
+		
+	var battle = BATTLE_SCENE.instantiate()
+	main.add_child(battle)
+	
+	battle.battle_finished.connect(_on_battle_finished)
+	battle.set_enemy(pending_enemy_scene)
+
+func _on_battle_finished():
+	var main = get_tree().current_scene
+	
+	main.get_node("levelroot").show()
+	hud.show()
+	
+	for character in get_tree().get_nodes_in_group("exploration_only"):
+		character.show()
+		character.set_process(true)
+		character.set_physics_process(true)
+		
+	if night_modulate != null:
+		night_modulate.color = original_night_color
+		
+	finish_encounter()
 
 #-------------------
 #mushrooms

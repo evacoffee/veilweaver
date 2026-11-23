@@ -18,22 +18,42 @@ signal encounter_continue
 @onready var info_rare: Label = $inventorypanel/mushroominfopanel/rarequantity
 
 var mushroom_data = {
-	0: {
-		"name": "Mooncap",
-		"description": "A pale mushroom that grows only under moonlight."
-	},
-	1: {
-		"name": "Glowshroom",
-		"description": "A glowing mushroom found in darker parts of the forest."
-	},
-	2: {
-		"name": "Embercap",
-		"description": "A warm ish colored mushroom with a faint magical shimmer."
-	},
-	3: {
-		"name": "Dewdrop Mushroom",
-		"description": "A delicate mushroom often found near damp patches of grass."
-	}
+	0: {"name": "Mooncap", "description": "A pale mushroom that grows only under moonlight."},
+	1: {"name": "Glowshroom", "description": "A glowing mushroom found in darker parts of the forest."},
+	2: {"name": "Embercap", "description": "A warm ish colored mushroom with a faint magical shimmer!"},
+	3: {"name": "Dewdrop Mushroom", "description": "A delicate mushroom often found near damp patches of grass."},
+	4: {"name": "Starbell", "description": "A small mushroom with markings resembling distant stars."},
+	5: {"name": "Thorncap", "description": "A sturdy mushroom that grows near thorny bushes!"},
+	6: {"name": "Whisperveil", "description": "A quiet forest mushroom with a thin, delicate cap."},
+	7: {"name": "Sunspore", "description": "A golden mushroom that grows in sunny clearings."},
+	8: {"name": "Frostbutton", "description": "A cool colored mushroom found in shaded places!"},
+	9: {"name": "Bramblebell", "description": "A bell shaped mushroom that grows among brambles."},
+	10: {"name": "Duskmoss", "description": "A dark mushroom that blends into the forest floor."},
+	11: {"name": "Fairycap", "description": "A bright little mushroom with an unusual magical appearance."},
+	12: {"name": "Silverstem", "description": "A mushroom with a pale stem and a silvery cap."},
+	13: {"name": "Rainveil", "description": "A soft mushroom that appears in damp forest areas."},
+	14: {"name": "Amberbell", "description": "An amber colored mushroom with a bell-shaped cap!"},
+	15: {"name": "Nightshade Cap", "description": "A deep colored mushroom found beneath thick tree cover."},
+	16: {"name": "Petalspore", "description": "A mushroom whose cap resembles a tiny flower."},
+	17: {"name": "Cloudcap", "description": "A fluffy looking mushroom with a pale rounded cap!"},
+	18: {"name": "Wildberry Mushroom", "description": "A colorful mushroom found near wild berry bushes."},
+	19: {"name": "Hollowstem", "description": "A lightweight mushroom with a hollow looking stem."},
+	20: {"name": "Dreambell", "description": "A mysterious mushroom with a faint, dreamy glow."},
+	21: {"name": "Coppercap", "description": "A copper colored mushroom with a rough surface."},
+	22: {"name": "Pollen Puff", "description": "A tiny mushroom surrounded by fine golden spores!"},
+	23: {"name": "Mistmoss", "description": "A pale mushroom that grows in misty forest corners."},
+	24: {"name": "Rubyveil", "description": "A red mushroom with a soft, velvety looking cap."},
+	25: {"name": "Bluebell Fungus", "description": "A blue mushroom with a small bell-shaped cap."},
+	26: {"name": "Wispstem", "description": "A thin mushroom with an almost transparent-looking cap."},
+	27: {"name": "Goldenroot", "description": "A golden mushroom with a thick stem."},
+	28: {"name": "Dusktail", "description": "A dark mushroom with a curved cap."},
+	29: {"name": "Lunabloom", "description": "A rare looking mushroom with a flower like cap."},
+	30: {"name": "Mossbell", "description": "A greenish mushroom that grows among thick moss."},
+	31: {"name": "Crystalcap", "description": "A mushroom with a cap that resembles a tiny crystal."},
+	32: {"name": "Firefly Fungus", "description": "A mushroom that gives off a faint flickering glow."},
+	33: {"name": "Velvetspore", "description": "A soft looking mushroom with a smooth cap."},
+	34: {"name": "Echocap", "description": "A mysterious mushroom found in quiet forest clearings."},
+	35: {"name": "Evershroom", "description": "An unusual mushroom with a distinctive magical appearance."}
 }
 
 func _ready():
@@ -56,17 +76,22 @@ func _ready():
 	encounter_text.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	encounter_text.autowrap_mode = TextServer.AUTOWRAP_OFF
 	
-	continue_button.pressed.connect(_on_continue_pressed)
 	$inventorypanel/mushroominfopanel/closebutton.pressed.connect(_on_info_close_pressed)
 	
 	update_inventory()
 
 func show_encounter(enemy_name: String):
-	encounter_text.text = "You stepped on a " + enemy_name + "!"
+	encounter_text.text = "You encountered a " + enemy_name + "!"
 	encounter_popup.show()
-
-func _on_continue_pressed():
+	
+	continue_button.disabled = true
+	
+	for seconds in range(5, 0, -1):
+		continue_button.text = "battle begins in " + str(seconds) + "..."
+		await get_tree().create_timer(1.0).timeout
+		
 	encounter_popup.hide()
+	continue_button.disabled = false
 	encounter_continue.emit()
 
 func _input(event: InputEvent) -> void:

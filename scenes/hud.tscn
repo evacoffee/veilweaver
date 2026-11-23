@@ -160,10 +160,10 @@ grow_vertical = 2
 [node name="Panel" type="Panel" parent="encounterpopup" unique_id=688374602]
 layout_mode = 1
 anchors_preset = -1
-offset_left = 448.0
-offset_top = 31.0
-offset_right = 761.0
-offset_bottom = 146.0
+offset_left = 450.0
+offset_top = 23.0
+offset_right = 797.0
+offset_bottom = 138.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_ahhtf")
 
 [node name="text" type="Label" parent="encounterpopup/Panel" unique_id=1388693002]
@@ -191,6 +191,7 @@ theme_override_styles/hover = SubResource("StyleBoxFlat_6fi6k")
 text = "continue"
 
 [node name="inventorypanel" type="Control" parent="." unique_id=1339694572]
+visible = false
 layout_mode = 3
 anchors_preset = 0
 offset_left = 360.0
@@ -318,13 +319,13 @@ theme_override_fonts/font = ExtResource("1_ahhtf")
 text = "Rarity: Common"
 
 [node name="description" type="Label" parent="inventorypanel/mushroominfopanel" unique_id=1347627286]
-custom_maximum_size = Vector2(0, 0)
+custom_maximum_size = Vector2(280, 65)
 layout_mode = 1
 anchors_preset = -1
 offset_left = 14.0
 offset_top = 105.0
-offset_right = 556.0
-offset_bottom = 105.0
+offset_right = 273.0
+offset_bottom = 162.0
 theme_override_fonts/font = ExtResource("1_ahhtf")
 text = "A mysterious mushroom discovered growing throughout the forest."
 autowrap_mode = 2

@@ -8,7 +8,7 @@
 [node name="main" type="Node2D" unique_id=409962114]
 y_sort_enabled = true
 
-[node name="darkness" type="CanvasModulate" parent="." unique_id=1368967051]
+[node name="darkness" type="CanvasModulate" parent="." unique_id=1368967051 groups=["night_darkness"]]
 color = Color(0.33333334, 0.3372549, 0.41960785, 1)
 
 [node name="levelroot" type="Node2D" parent="." unique_id=1384361751]

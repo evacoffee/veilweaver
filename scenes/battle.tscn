@@ -1,0 +1,163 @@
+[gd_scene format=3 uid="uid://dkneke0r8dkl5"]
+
+[ext_resource type="Texture2D" uid="uid://b5x3oqr2ur4gq" path="res://assets/images/battle/battle.png" id="1_dn72j"]
+[ext_resource type="Script" uid="uid://bsanitim2726f" path="res://scripts/battle.gd" id="1_th188"]
+[ext_resource type="SpriteFrames" uid="uid://28qyw17ct1ek" path="res://assets/images/player/player.tres" id="3_p1qf1"]
+[ext_resource type="FontFile" uid="uid://dws2fbb3c5a6k" path="res://assets/images/font/PixelifySans-Bold.otf" id="4_a12nh"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_a12nh"]
+bg_color = Color(0.5294118, 0.14117648, 0.5294118, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.8352941, 0.5176471, 0, 0.63529414)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lpir7"]
+bg_color = Color(0.5294118, 0.14117648, 0.5294118, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.8352941, 0.5176471, 0, 0.63529414)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6vh42"]
+bg_color = Color(0.5294118, 0.14117648, 0.5294118, 0.26666668)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.8352941, 0.5176471, 0, 0.63529414)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4k1nj"]
+bg_color = Color(0.5294118, 0.14117648, 0.5294118, 0.78431374)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.8352941, 0.5176471, 0, 0.63529414)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[node name="battle" type="Node2D" unique_id=663382059]
+script = ExtResource("1_th188")
+
+[node name="background" type="Sprite2D" parent="." unique_id=1541021664]
+position = Vector2(640, 360)
+texture = ExtResource("1_dn72j")
+
+[node name="playerposition" type="Marker2D" parent="." unique_id=111542964]
+position = Vector2(601, 422)
+
+[node name="playersprite" type="AnimatedSprite2D" parent="playerposition" unique_id=2044532593]
+position = Vector2(-1, 86)
+sprite_frames = ExtResource("3_p1qf1")
+animation = &"idle_side"
+frame_progress = 0.5255961
+
+[node name="enemyposition" type="Marker2D" parent="." unique_id=449843019]
+position = Vector2(1042, 562)
+
+[node name="battlehud" type="CanvasLayer" parent="." unique_id=472161773]
+
+[node name="playerhealth" type="Label" parent="battlehud" unique_id=1726973265]
+anchors_preset = -1
+offset_left = 507.0
+offset_top = 110.0
+offset_right = 722.0
+offset_bottom = 150.0
+theme_override_colors/font_color = Color(0.26636633, 0.047892958, 0.26853094, 1)
+theme_override_fonts/font = ExtResource("4_a12nh")
+theme_override_font_sizes/font_size = 40
+text = "HP: 100/100"
+
+[node name="enemyhealth" type="Label" parent="battlehud" unique_id=336283892]
+anchors_preset = -1
+offset_left = 942.0
+offset_top = 76.0
+offset_right = 1124.0
+offset_bottom = 116.0
+theme_override_colors/font_color = Color(0.26636633, 0.047892958, 0.26853094, 1)
+theme_override_fonts/font = ExtResource("4_a12nh")
+theme_override_font_sizes/font_size = 40
+text = "HP: 50/50"
+
+[node name="actionpanel" type="Control" parent="battlehud" unique_id=815173953]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="attack" type="Button" parent="battlehud/actionpanel" unique_id=1808378215]
+layout_mode = 0
+offset_left = 84.0
+offset_top = 329.0
+offset_right = 412.0
+offset_bottom = 413.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("4_a12nh")
+theme_override_font_sizes/font_size = 80
+theme_override_styles/normal = SubResource("StyleBoxFlat_a12nh")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_lpir7")
+theme_override_styles/hover = SubResource("StyleBoxFlat_6vh42")
+text = "attack"
+
+[node name="magic" type="Button" parent="battlehud/actionpanel" unique_id=1653068935]
+layout_mode = 0
+offset_left = 134.0
+offset_top = 445.0
+offset_right = 363.0
+offset_bottom = 529.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("4_a12nh")
+theme_override_font_sizes/font_size = 80
+theme_override_styles/normal = SubResource("StyleBoxFlat_a12nh")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_lpir7")
+theme_override_styles/hover = SubResource("StyleBoxFlat_6vh42")
+text = "magic"
+
+[node name="run" type="Button" parent="battlehud/actionpanel" unique_id=1195110122]
+layout_mode = 0
+offset_left = 177.0
+offset_top = 561.0
+offset_right = 322.0
+offset_bottom = 645.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("4_a12nh")
+theme_override_font_sizes/font_size = 80
+theme_override_styles/normal = SubResource("StyleBoxFlat_a12nh")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_lpir7")
+theme_override_styles/hover = SubResource("StyleBoxFlat_6vh42")
+text = "run"
+
+[node name="magicpanel" type="PanelContainer" parent="battlehud" unique_id=114425770]
+visible = false
+anchors_preset = -1
+offset_left = 33.0
+offset_top = 27.0
+offset_right = 469.0
+offset_bottom = 286.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_4k1nj")
+
+[node name="spellgrid" type="GridContainer" parent="battlehud/magicpanel" unique_id=714496635]
+layout_mode = 2
+theme_override_constants/h_separation = 12
+theme_override_constants/v_separation = 12
+columns = 3
+
+[node name="battlecamera" type="Camera2D" parent="." unique_id=1039326584]
+position = Vector2(640, 360)
