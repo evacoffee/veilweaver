@@ -5,8 +5,6 @@ const DASH_SPEED = 400.0
 const DASH_DURATION = 0.18
 const DASH_COOLDOWN = 0.6
 
-const ENCOUNTER_CHECK_DISTANCE = 80.0
-
 @onready var sprite = $AnimatedSprite2D
 
 var is_dashing = false
@@ -14,9 +12,13 @@ var dash_timer = 0.0
 var dash_cooldown = 0.0
 var dash_direction = Vector2.ZERO
 
-var facing = "_front"
+var can_cast_spells = true
+var is_in_combat = false
+var current_mana = 50
+var max_mana = 50
+var nearby_enemy: Node2D = null
 
-var distance_walked = 0.0
+var facing = "_front"
 
 func _ready() -> void:
 	var cat = get_tree().get_first_node_in_group("cat")
@@ -46,25 +48,9 @@ func _physics_process(delta):
 	else:
 		velocity = direction * SPEED
 		
-	var previous_position = global_position
-	
 	move_and_slide()
-	
-	if direction != Vector2.ZERO and not is_dashing:
-		var distance_moved = global_position.distance_to(previous_position)
-		distance_walked += distance_moved
-		
-		if distance_walked >= ENCOUNTER_CHECK_DISTANCE:
-			distance_walked = 0.0
-			check_forest_encounter()
-			
+	check_nearby_enemies()
 	update_animation(direction)
-
-func check_forest_encounter():
-	var forest = get_tree().get_first_node_in_group("forest_level")
-	
-	if forest and forest.has_method("check_for_encounter"):
-		forest.check_for_encounter()
 
 func update_animation(direction):
 	if direction.x < 0:
@@ -88,3 +74,20 @@ func update_animation(direction):
 		animation_name = "idle"
 		
 	sprite.play(animation_name + facing)
+
+func check_nearby_enemies():
+	nearby_enemy = null
+	
+	var closest_distance = 150.0
+	
+	for enemy in get_tree().get_nodes_in_group("enemies"):
+		if not is_instance_valid(enemy):
+			continue
+			
+		var distance = global_position.distance_to(enemy.global_position)
+		
+		if distance < closest_distance:
+			closest_distance = distance
+			nearby_enemy = enemy
+	
+	is_in_combat = nearby_enemy != null

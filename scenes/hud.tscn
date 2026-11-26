@@ -160,7 +160,7 @@ grow_vertical = 2
 [node name="Panel" type="Panel" parent="encounterpopup" unique_id=688374602]
 layout_mode = 1
 anchors_preset = -1
-offset_left = 450.0
+offset_left = 424.0
 offset_top = 23.0
 offset_right = 797.0
 offset_bottom = 138.0
