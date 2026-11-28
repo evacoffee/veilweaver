@@ -2,12 +2,12 @@ extends Node2D
 
 @export_group("Enemies")
 @export var enemy_scenes: Array[PackedScene] = []
-@export var enemy_count: int = 8
+@export var enemy_count: int = 40
 @export var enemy_min_distance: float = 250.0
 
 @export_group("Mushrooms")
 @export var mushroom_scene: PackedScene
-@export var mushroom_count: int = 15
+@export var mushroom_count: int = 75
 
 @onready var ground: TileMapLayer = $forest
 
@@ -22,6 +22,8 @@ func _ready():
 	find_grass_tiles()
 	spawn_mushrooms()
 	spawn_enemies()
+	
+	set_forest_camera_limits()
 
 # -------------------
 # grass tiles
@@ -119,3 +121,20 @@ func spawn_mushrooms() -> void:
 		mushroom.set_mushroom_variant(variant_index)
 		
 		mushroom.mushroom_rarity = "rare" if rng.randf() < 0.20 else "common"
+
+#--------------
+#camera stuff
+#-----------------
+func set_forest_camera_limits():
+	await get_tree().process_frame
+	
+	var camera = player.get_node_or_null("Camera2D")
+	
+	if camera == null:
+		push_warning("Player Camera2D not found!")
+		return
+		
+	camera.limit_left = 0
+	camera.limit_top = 0
+	camera.limit_right = 5504
+	camera.limit_bottom = 3424
