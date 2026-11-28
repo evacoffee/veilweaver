@@ -474,6 +474,12 @@ radius = 66.53007
 [node name="flytrap_walker" type="CharacterBody2D" unique_id=1204588996]
 scale = Vector2(2, 2)
 script = ExtResource("1_j2lp7")
+speed = 75.0
+max_health = 45
+damage = 4
+attack_range = 70.0
+attack_cooldown = 2.5
+attack_windup = 0.6
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=872220850]
 sprite_frames = SubResource("SpriteFrames_1iy0d")

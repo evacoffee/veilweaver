@@ -474,6 +474,11 @@ radius = 56.32051
 [node name="mushroom_folk" type="CharacterBody2D" unique_id=1569597014]
 scale = Vector2(2, 2)
 script = ExtResource("1_qje4a")
+speed = 55.0
+damage = 5
+attack_range = 70.0
+attack_cooldown = 2.5
+attack_windup = 0.6
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1436519831]
 sprite_frames = SubResource("SpriteFrames_olkdt")

@@ -474,6 +474,12 @@ radius = 47.00266
 [node name="thorn_spike" type="CharacterBody2D" unique_id=1174460056]
 scale = Vector2(2, 2)
 script = ExtResource("1_8w2bs")
+speed = 40.0
+max_health = 60
+damage = 6
+attack_range = 70.0
+attack_cooldown = 2.5
+attack_windup = 0.6
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1044523081]
 sprite_frames = SubResource("SpriteFrames_1iy0d")

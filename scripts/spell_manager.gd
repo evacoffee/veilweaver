@@ -8,42 +8,42 @@ const SPELLS = {
 		"damage": 25,
 		"mana": 15,
 		"mushroom_cost": 0,
-		"icon": preload("res://assets/images/battle/fire.png")
+		"icon": preload("res://assets/images/spells/fire.png")
 	},
 	"earth": {
 		"name": "earth",
 		"damage": 20,
 		"mana": 12,
 		"mushroom_cost": 8,
-		"icon": preload("res://assets/images/battle/earth.png")
+		"icon": preload("res://assets/images/spells/earth.png")
 	},
 	"ice": {
 		"name": "ice",
 		"damage": 18,
 		"mana": 10,
 		"mushroom_cost": 10,
-		"icon": preload("res://assets/images/battle/ice.png")
+		"icon": preload("res://assets/images/spells/ice.png")
 	},
 	"wind": {
 		"name": "wind",
 		"damage": 15,
 		"mana": 8,
 		"mushroom_cost": 12,
-		"icon": preload("res://assets/images/battle/wind.png")
+		"icon": preload("res://assets/images/spells/wind.png")
 	},
 	"black_hole": {
 		"name": "black hole",
 		"damage": 40,
 		"mana": 30,
 		"mushroom_cost": 25,
-		"icon": preload("res://assets/images/battle/black_hole.png")
+		"icon": preload("res://assets/images/spells/black_hole.png")
 	},
 	"meteorite": {
 		"name": "meteorite",
 		"damage": 50,
 		"mana": 35,
 		"mushroom_cost": 30,
-		"icon": preload("res://assets/images/battle/meteorite.png")
+		"icon": preload("res://assets/images/spells/meteorite.png")
 	}
 }
 
@@ -66,3 +66,6 @@ func unlock_spell(spell_id: String) -> bool:
 	spells_changed.emit()
 	
 	return true
+
+func get_spell_data(spell_id: String) -> Dictionary:
+	return SPELLS.get(spell_id, {})

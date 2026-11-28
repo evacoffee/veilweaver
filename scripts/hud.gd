@@ -1,11 +1,5 @@
 extends CanvasLayer
 
-signal encounter_continue
-
-@onready var encounter_popup: Control = $encounterpopup
-@onready var encounter_text: Label = $encounterpopup/Panel/text
-@onready var continue_button: Button = $encounterpopup/Panel/continue
-
 @onready var mushroomgrid: GridContainer = $inventorypanel/mushroomgrid
 @onready var slottemplate: TextureRect = $inventorypanel/mushroomgrid/slottemplate
 @onready var inventorypanel: Control = $inventorypanel
@@ -17,47 +11,71 @@ signal encounter_continue
 @onready var info_common: Label = $inventorypanel/mushroominfopanel/commonquantity
 @onready var info_rare: Label = $inventorypanel/mushroominfopanel/rarequantity
 
+@onready var health_label: Label = $playerstatus/healthlabel
+@onready var health_bar: ProgressBar = $playerstatus/healthbar
+@onready var mana_label: Label = $playerstatus/manalabel
+@onready var mana_bar: ProgressBar = $playerstatus/manabar
+
+@onready var spell_buttons: Array[Button] = [
+	$spellbar/fire,
+	$spellbar/earth,
+	$spellbar/ice,
+	$spellbar/wind,
+	$spellbar/black_hole,
+	$spellbar/meteorite
+]
+
+var spell_ids: Array[String] = [
+	"fire", 
+	"earth",
+	"ice",
+	"wind",
+	"black_hole",
+	"meteorite"
+]
+
+var selected_spell: String = "fire"
+
 var mushroom_data = {
-	0: {"name": "Mooncap", "description": "A pale mushroom that grows only under moonlight."},
-	1: {"name": "Glowshroom", "description": "A glowing mushroom found in darker parts of the forest."},
-	2: {"name": "Embercap", "description": "A warm ish colored mushroom with a faint magical shimmer!"},
-	3: {"name": "Dewdrop Mushroom", "description": "A delicate mushroom often found near damp patches of grass."},
-	4: {"name": "Starbell", "description": "A small mushroom with markings resembling distant stars."},
-	5: {"name": "Thorncap", "description": "A sturdy mushroom that grows near thorny bushes!"},
-	6: {"name": "Whisperveil", "description": "A quiet forest mushroom with a thin, delicate cap."},
-	7: {"name": "Sunspore", "description": "A golden mushroom that grows in sunny clearings."},
-	8: {"name": "Frostbutton", "description": "A cool colored mushroom found in shaded places!"},
-	9: {"name": "Bramblebell", "description": "A bell shaped mushroom that grows among brambles."},
-	10: {"name": "Duskmoss", "description": "A dark mushroom that blends into the forest floor."},
-	11: {"name": "Fairycap", "description": "A bright little mushroom with an unusual magical appearance."},
-	12: {"name": "Silverstem", "description": "A mushroom with a pale stem and a silvery cap."},
-	13: {"name": "Rainveil", "description": "A soft mushroom that appears in damp forest areas."},
-	14: {"name": "Amberbell", "description": "An amber colored mushroom with a bell-shaped cap!"},
-	15: {"name": "Nightshade Cap", "description": "A deep colored mushroom found beneath thick tree cover."},
-	16: {"name": "Petalspore", "description": "A mushroom whose cap resembles a tiny flower."},
-	17: {"name": "Cloudcap", "description": "A fluffy looking mushroom with a pale rounded cap!"},
-	18: {"name": "Wildberry Mushroom", "description": "A colorful mushroom found near wild berry bushes."},
-	19: {"name": "Hollowstem", "description": "A lightweight mushroom with a hollow looking stem."},
-	20: {"name": "Dreambell", "description": "A mysterious mushroom with a faint, dreamy glow."},
-	21: {"name": "Coppercap", "description": "A copper colored mushroom with a rough surface."},
-	22: {"name": "Pollen Puff", "description": "A tiny mushroom surrounded by fine golden spores!"},
-	23: {"name": "Mistmoss", "description": "A pale mushroom that grows in misty forest corners."},
-	24: {"name": "Rubyveil", "description": "A red mushroom with a soft, velvety looking cap."},
-	25: {"name": "Bluebell Fungus", "description": "A blue mushroom with a small bell-shaped cap."},
-	26: {"name": "Wispstem", "description": "A thin mushroom with an almost transparent-looking cap."},
-	27: {"name": "Goldenroot", "description": "A golden mushroom with a thick stem."},
-	28: {"name": "Dusktail", "description": "A dark mushroom with a curved cap."},
-	29: {"name": "Lunabloom", "description": "A rare looking mushroom with a flower like cap."},
-	30: {"name": "Mossbell", "description": "A greenish mushroom that grows among thick moss."},
-	31: {"name": "Crystalcap", "description": "A mushroom with a cap that resembles a tiny crystal."},
-	32: {"name": "Firefly Fungus", "description": "A mushroom that gives off a faint flickering glow."},
-	33: {"name": "Velvetspore", "description": "A soft looking mushroom with a smooth cap."},
-	34: {"name": "Echocap", "description": "A mysterious mushroom found in quiet forest clearings."},
-	35: {"name": "Evershroom", "description": "An unusual mushroom with a distinctive magical appearance."}
+	0: {"name": "Mooncap", "description": "a pale mushroom that grows only under moonlight."},
+	1: {"name": "Glowshroom", "description": "a glowing mushroom found in darker parts of the forest."},
+	2: {"name": "Embercap", "description": "a warm ish colored mushroom with a faint magical shimmer!"},
+	3: {"name": "Dewdrop Mushroom", "description": "a delicate mushroom often found near damp patches of grass."},
+	4: {"name": "Starbell", "description": "a small mushroom with markings resembling distant stars."},
+	5: {"name": "Thorncap", "description": "a sturdy mushroom that grows near thorny bushes!"},
+	6: {"name": "Whisperveil", "description": "a quiet forest mushroom with a thin, delicate cap."},
+	7: {"name": "Sunspore", "description": "a golden mushroom that grows in sunny clearings."},
+	8: {"name": "Frostbutton", "description": "a cool colored mushroom found in shaded places!"},
+	9: {"name": "Bramblebell", "description": "a bell shaped mushroom that grows among brambles."},
+	10: {"name": "Duskmoss", "description": "a dark mushroom that blends into the forest floor."},
+	11: {"name": "Fairycap", "description": "a bright little mushroom with an unusual magical appearance."},
+	12: {"name": "Silverstem", "description": "a mushroom with a pale stem and a silvery cap."},
+	13: {"name": "Rainveil", "description": "a soft mushroom that appears in damp forest areas."},
+	14: {"name": "Amberbell", "description": "an amber colored mushroom with a bell-shaped cap!"},
+	15: {"name": "Nightshade Cap", "description": "a deep colored mushroom found beneath thick tree cover."},
+	16: {"name": "Petalspore", "description": "a mushroom whose cap resembles a tiny flower."},
+	17: {"name": "Cloudcap", "description": "a fluffy looking mushroom with a pale rounded cap!"},
+	18: {"name": "Wildberry Mushroom", "description": "a colorful mushroom found near wild berry bushes."},
+	19: {"name": "Hollowstem", "description": "a lightweight mushroom with a hollow looking stem."},
+	20: {"name": "Dreambell", "description": "a mysterious mushroom with a faint, dreamy glow."},
+	21: {"name": "Coppercap", "description": "a copper colored mushroom with a rough surface."},
+	22: {"name": "Pollen Puff", "description": "a tiny mushroom surrounded by fine golden spores!"},
+	23: {"name": "Mistmoss", "description": "a pale mushroom that grows in misty forest corners."},
+	24: {"name": "Rubyveil", "description": "a red mushroom with a soft, velvety looking cap."},
+	25: {"name": "Bluebell Fungus", "description": "a blue mushroom with a small bell-shaped cap."},
+	26: {"name": "Wispstem", "description": "a thin mushroom with an almost transparent-looking cap."},
+	27: {"name": "Goldenroot", "description": "a golden mushroom with a thick stem."},
+	28: {"name": "Dusktail", "description": "a dark mushroom with a curved cap."},
+	29: {"name": "Lunabloom", "description": "a rare looking mushroom with a flower like cap."},
+	30: {"name": "Mossbell", "description": "a greenish mushroom that grows among thick moss."},
+	31: {"name": "Crystalcap", "description": "a mushroom with a cap that resembles a tiny crystal."},
+	32: {"name": "Firefly Fungus", "description": "a mushroom that gives off a faint flickering glow."},
+	33: {"name": "Velvetspore", "description": "a soft looking mushroom with a smooth cap."},
+	34: {"name": "Echocap", "description": "a mysterious mushroom found in quiet forest clearings."},
+	35: {"name": "Evershroom", "description": "an unusual mushroom with a distinctive magical appearance."}
 }
 
 func _ready():
-	encounter_popup.hide()
 	slottemplate.hide()
 	inventorypanel.hide()
 	info_panel.hide()
@@ -73,26 +91,22 @@ func _ready():
 	
 	MushroomManager.inventory_changed.connect(update_inventory)
 	
-	encounter_text.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	encounter_text.autowrap_mode = TextServer.AUTOWRAP_OFF
-	
 	$inventorypanel/mushroominfopanel/closebutton.pressed.connect(_on_info_close_pressed)
 	
-	update_inventory()
-
-func show_encounter(enemy_name: String):
-	encounter_text.text = "You encountered a " + enemy_name + "!"
-	encounter_popup.show()
+	var player = get_tree().get_first_node_in_group("player")
 	
-	continue_button.disabled = true
-	
-	for seconds in range(5, 0, -1):
-		continue_button.text = "battle begins in " + str(seconds) + "..."
-		await get_tree().create_timer(1.0).timeout
+	if player != null and player.has_signal("stats_changed"):
+		player.stats_changed.connect(_on_player_stats_changed)
 		
-	encounter_popup.hide()
-	continue_button.disabled = false
-	encounter_continue.emit()
+		_on_player_stats_changed(player.current_health, player.max_health, player.current_mana, player.max_mana
+		)
+	
+	for i in range(spell_buttons.size()):
+		spell_buttons[i].pressed.connect(select_spell.bind(i))
+	SpellManager.spells_changed.connect(update_spellbar)
+	
+	update_spellbar()
+	update_inventory()
 
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("inventory") and not event.is_echo():
@@ -192,3 +206,77 @@ func _on_mushroom_slot_pressed(slot: TextureRect) -> void:
 		return
 	
 	show_mushroom_info(str(slot.get_meta("mushroom_type")))
+
+#----------------
+#mana & health
+#----------------
+func _on_player_stats_changed(current_health, max_health, current_mana, max_mana):
+	health_bar.max_value = max_health
+	health_bar.value = current_health
+	health_label.text = "health: %d / %d" % [current_health, max_health]
+	
+	mana_bar.max_value = max_mana
+	mana_bar.value = current_mana
+	mana_label.text = "mana: %d / %d" % [current_mana, max_mana]
+
+#----------------
+#spells
+#------------------
+func select_spell(index: int):
+	if index < 0 or index >= spell_ids.size():
+		return
+	
+	var spell_id = spell_ids[index]
+	
+	if not SpellManager.is_unlocked(spell_id):
+		print("spell locked")
+		return
+	
+	selected_spell = spell_id
+	
+	var player = get_tree().get_first_node_in_group("player")
+	
+	if player:
+		player.selected_spell = spell_id
+		
+	update_spellbar()
+	print("selected spell: ", spell_id)
+
+func update_spellbar():
+	for i in range(spell_buttons.size()):
+		var button = spell_buttons[i]
+		var spell_id = spell_ids[i]
+		
+		var unlocked = SpellManager.is_unlocked(spell_id)
+		var selected = spell_id == selected_spell
+		
+		var icon: TextureRect = button.get_node("icon")
+		var number: Label = button.get_node("number")
+		
+		if unlocked:
+			icon.modulate = Color.WHITE
+		else:
+			icon.modulate = Color(0.25, 0.25, 0.25, 1.0)
+			
+		if selected:
+			button.modulate = Color(0.8, 0.65, 1.0)
+			number.add_theme_color_override("font_color", Color.GOLD)
+		else:
+			button.modulate = Color.WHITE
+			number.add_theme_color_override("font_color", Color.WHITE)
+			
+		button.disabled = not unlocked
+
+#----------
+#number key
+#--------
+func _unhandled_key_input(event: InputEvent) -> void:
+	if not event is InputEventKey:
+		return
+	
+	if not event.pressed or event.echo:
+		return
+	
+	if event.keycode >= KEY_1 and event.keycode <= KEY_6:
+		var index = event.keycode - KEY_1
+		select_spell(index)

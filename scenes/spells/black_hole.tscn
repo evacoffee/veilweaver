@@ -1,0 +1,102 @@
+[gd_scene format=3 uid="uid://c86twmig73y7i"]
+
+[ext_resource type="Texture2D" uid="uid://b2jmss4joxii5" path="res://assets/images/spells/animations.png" id="1_bx5lk"]
+[ext_resource type="Script" uid="uid://dvtxehhp8iasi" path="res://scripts/spell.gd" id="2_w87m1"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_w87m1"]
+atlas = ExtResource("1_bx5lk")
+region = Rect2(256, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8ctab"]
+atlas = ExtResource("1_bx5lk")
+region = Rect2(256, 64, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rnht8"]
+atlas = ExtResource("1_bx5lk")
+region = Rect2(256, 128, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_v3p2f"]
+atlas = ExtResource("1_bx5lk")
+region = Rect2(256, 192, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hopyw"]
+atlas = ExtResource("1_bx5lk")
+region = Rect2(256, 256, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8p66y"]
+atlas = ExtResource("1_bx5lk")
+region = Rect2(256, 320, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vu0t7"]
+atlas = ExtResource("1_bx5lk")
+region = Rect2(256, 384, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xddsm"]
+atlas = ExtResource("1_bx5lk")
+region = Rect2(256, 448, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cps04"]
+atlas = ExtResource("1_bx5lk")
+region = Rect2(256, 512, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_n40to"]
+atlas = ExtResource("1_bx5lk")
+region = Rect2(256, 576, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_uih0y"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_w87m1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8ctab")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rnht8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_v3p2f")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hopyw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8p66y")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vu0t7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xddsm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cps04")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_n40to")
+}],
+"loop": 0,
+"name": &"black_hole",
+"speed": 10.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_yrebb"]
+radius = 29.068884
+
+[node name="black_hole" type="Area2D" unique_id=1900555376]
+script = ExtResource("2_w87m1")
+spell_id = "black_hole"
+damage = 45
+mana_cost = 35
+speed = 0.0
+max_distance = 300.0
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2114778809]
+sprite_frames = SubResource("SpriteFrames_uih0y")
+animation = &"black_hole"
+frame = 9
+frame_progress = 1.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=431868368]
+shape = SubResource("CircleShape2D_yrebb")

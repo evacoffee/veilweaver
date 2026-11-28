@@ -5,44 +5,70 @@ extends CharacterBody2D
 @export var detection_range: float = 180.0
 @export var wander_radius: float = 100.0
 
+@export_group("Combat")
+@export var max_health: int = 50
+@export var damage: int = 10
+@export var attack_range: float = 45.0
+@export var attack_cooldown: float = 1.5
+@export var attack_windup: float = 0.35
+
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
 
+var current_health: int
 var player: Node2D
 var starting_position: Vector2
 var wander_target: Vector2
+
 var facing: String = "_down"
 var is_chasing: bool = false
+var is_attacking: bool = false
+var is_dead: bool = false
+
+var attack_timer: float = 0.0
 
 func _ready():
+	current_health = max_health
+	
 	player = get_tree().get_first_node_in_group("player")
 	
 	starting_position = global_position
 	wander_target = starting_position
 	
-	randomize()
 	sprite.play("idle_down")
 
 func _physics_process(_delta):
-	if player == null:
+	if is_dead:
+		return
+	
+	if player == null or not is_instance_valid(player):
 		player.get_tree().get_first_node_in_group("player")
 	
-	var direction = Vector2.ZERO
+	attack_timer = maxf(0.0, attack_timer - _delta)
+	
+	if is_attacking:
+		velocity = Vector2.ZERO
+		move_and_slide()
+		return
 	
 	if player != null:
 		var distance = global_position.distance_to(player.global_position)
 		
-		if distance <= detection_range:
-			is_chasing = true
-		else:
-			is_chasing = false
+		if distance <= attack_range and attack_timer <= 0.0:
+			start_attack()
+			return
+			
+		is_chasing = distance <= detection_range
+		
+	var direction = Vector2.ZERO
 	
 	if is_chasing and player != null:
 		direction = global_position.direction_to(player.global_position)
 	else:
 		direction = wander()
-	
+		
 	velocity = direction * speed
 	move_and_slide()
+	
 	update_animation(direction)
 
 #-----------------
@@ -61,11 +87,7 @@ func wander() -> Vector2:
 #-------------------------
 #aniamtions updating
 #----------------
-func update_animation(direction: Vector2):
-	if direction.length() < 0.1:
-		sprite.play("idle" + facing)
-		return
-		
+func update_facing(direction: Vector2):
 	if abs(direction.x) > abs(direction.y):
 		facing = "_left"
 		sprite.flip_h = direction.x > 0
@@ -77,5 +99,81 @@ func update_animation(direction: Vector2):
 	else:
 		facing = "_down"
 		sprite.flip_h = false
+
+func update_animation(direction: Vector2):
+	if direction.length() < 0.1:
+		sprite.play("idle" + facing)
+		return
 		
+	update_facing(direction)
 	sprite.play("walk" + facing)
+
+func start_attack():
+	if is_attacking or is_dead:
+		return
+		
+	is_attacking = true
+	attack_timer = attack_cooldown
+	velocity = Vector2.ZERO
+	
+	if player == null or not is_instance_valid(player):
+		is_attacking = false
+		return
+		
+	update_facing(player.global_position - global_position)
+	
+	var attack_animation = "attack" + facing
+	
+	if not sprite.sprite_frames.has_animation(attack_animation):
+		push_warning(name + " is missing animation: " + attack_animation)
+		is_attacking = false
+		return
+		
+	sprite.play(attack_animation)
+	
+	await get_tree().create_timer(attack_windup).timeout
+	
+	if is_dead:
+		return
+		
+	if player != null and is_instance_valid(player):
+		var distance = global_position.distance_to(player.global_position)
+		
+		if distance <= attack_range + 20.0:
+			if player.has_method("take_damage"):
+				player.take_damage(damage)
+				print(name, " dealt ", damage, " damage!")
+				
+	await sprite.animation_finished
+	
+	if is_dead:
+		return
+		
+	is_attacking = false
+
+func take_damage(amount: int, source_position: Vector2 = Vector2.ZERO):
+	if is_dead:
+		return
+		
+	current_health = maxi(0, current_health - amount)
+	
+	if source_position != Vector2.ZERO:
+		update_facing(source_position - global_position)
+		
+	if current_health <= 0:
+		die()
+
+func die():
+	if is_dead:
+		return
+		
+	is_dead = true
+	is_attacking = false
+	
+	velocity = Vector2.ZERO
+	
+	sprite.play("death" + facing)
+	
+	await sprite.animation_finished
+	
+	queue_free()

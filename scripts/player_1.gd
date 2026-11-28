@@ -9,10 +9,26 @@ const DASH_COOLDOWN = 0.6
 
 @onready var sprite = $AnimatedSprite2D
 
+@export_group("Spells")
+
+var spell_scenes: Dictionary = {
+	"fire": preload("res://scenes/spells/fireball.tscn"),
+	"earth": preload("res://scenes/spells/earth.tscn"),
+	"ice": preload("res://scenes/spells/ice.tscn"),
+	"wind": preload("res://scenes/spells/wind.tscn"),
+	"black_hole": preload("res://scenes/spells/black_hole.tscn"),
+	"meteorite": preload("res://scenes/spells/meteorite.tscn")
+}
+
+var spell_spawn_distance: float = 35.0
+var selected_spell: String = "fire"
+
 var is_dashing = false
 var dash_timer = 0.0
 var dash_cooldown = 0.0
 var dash_direction = Vector2.ZERO
+
+var is_dead = false
 
 var can_cast_spells = true
 var is_in_combat = false
@@ -21,8 +37,8 @@ var nearby_enemy: Node2D = null
 var max_health = 100
 var current_health = 100
 
-var current_mana = 50
-var max_mana = 50
+var current_mana = 100
+var max_mana = 100
 
 var facing = "_front"
 
@@ -35,6 +51,10 @@ func _ready() -> void:
 	stats_changed.emit(current_health, max_health, current_mana, max_mana)
 
 func _physics_process(delta):
+	if is_dead:
+		velocity = Vector2.ZERO
+		return
+	
 	var direction = Input.get_vector("move_left", "move_right", "move_up", "move_down")
 	
 	dash_cooldown = maxf(0.0, dash_cooldown - delta)
@@ -73,7 +93,15 @@ func take_damage(amount: int):
 		die()
 
 func die():
-	print("Player defeated!")
+	if is_dead:
+		return
+	
+	is_dead = true
+	velocity = Vector2.ZERO
+	can_cast_spells = false
+	
+	await get_tree().create_timer(1.5).timeout
+	get_tree().change_scene_to_file("res://scenes/village.tscn")
 
 # -------------------
 # mana
@@ -96,6 +124,54 @@ func restore_mana(amount: int):
 # -------------------
 func update_stats():
 	stats_changed.emit(current_health, max_health, current_mana, max_mana)
+
+# -------------------
+# spell casting
+# -------------------
+func cast_spell():
+	if is_dead or not can_cast_spells:
+		return
+		
+	if not spell_scenes.has(selected_spell):
+		print("Spell scene not found: ", selected_spell)
+		return
+		
+	var spell_data = SpellManager.get_spell_data(selected_spell)
+	
+	if spell_data.is_empty():
+		return
+		
+	var mana_cost = int(spell_data.get("mana", 10))
+	
+	if not use_mana(mana_cost):
+		print("Not enough mana!")
+		return
+		
+	var spell_scene: PackedScene = spell_scenes[selected_spell]
+	var spell = spell_scene.instantiate()
+	
+	var direction = get_facing_direction()
+	
+	get_tree().current_scene.add_child(spell)
+	
+	spell.global_position = global_position + direction * spell_spawn_distance
+	
+	if spell.has_method("set_direction"):
+		spell.set_direction(direction)
+
+func get_facing_direction() -> Vector2:
+	match facing:
+		"_front":
+			return Vector2.DOWN
+		"_back":
+			return Vector2.UP
+		"_side":
+			if sprite.flip_h:
+				return Vector2.LEFT
+			else:
+				return Vector2.RIGHT
+				
+	return Vector2.DOWN
 
 # -------------------
 # enemy seeing
@@ -142,3 +218,10 @@ func update_animation(direction):
 		animation_name = "idle"
 		
 	sprite.play(animation_name + facing)
+
+#----
+#inout
+#---------
+func _input(event: InputEvent) -> void:
+	if event.is_action_pressed("cast_spell"):
+		cast_spell()

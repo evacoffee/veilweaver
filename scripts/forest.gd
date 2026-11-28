@@ -2,7 +2,7 @@ extends Node2D
 
 @export_group("Enemies")
 @export var enemy_scenes: Array[PackedScene] = []
-@export var enemy_count: int = 40
+@export var enemy_count: int = 25
 @export var enemy_min_distance: float = 250.0
 
 @export_group("Mushrooms")
@@ -41,7 +41,7 @@ func find_grass_tiles():
 		if bool(tile_data.get_custom_data("spawnable")):
 			grass_cells.append(cell)
 			
-	print("Spawnable grass tiles found: ", grass_cells.size())
+	print("spawnable grass tiles found: ", grass_cells.size())
 
 # -------------------
 #enemy spawn

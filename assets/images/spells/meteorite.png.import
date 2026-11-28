@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://2i2wxrdiyywf"
-path="res://.godot/imported/ice.png-31844ca73f6918dea79d03dee8883a81.ctex"
+uid="uid://dyw11slexpcfx"
+path="res://.godot/imported/meteorite.png-797021c317b36221fa2d0e8993f72694.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/images/battle/ice.png"
-dest_files=["res://.godot/imported/ice.png-31844ca73f6918dea79d03dee8883a81.ctex"]
+source_file="res://assets/images/spells/meteorite.png"
+dest_files=["res://.godot/imported/meteorite.png-797021c317b36221fa2d0e8993f72694.ctex"]
 
 [params]
 

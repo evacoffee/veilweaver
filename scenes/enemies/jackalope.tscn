@@ -495,6 +495,12 @@ radius = 35.5
 [node name="jackalope" type="CharacterBody2D" unique_id=1947362326]
 scale = Vector2(2, 2)
 script = ExtResource("1_ss801")
+speed = 85.0
+max_health = 35
+damage = 3
+attack_range = 70.0
+attack_cooldown = 2.5
+attack_windup = 0.6
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1740940823]
 sprite_frames = SubResource("SpriteFrames_1iy0d")

@@ -474,6 +474,11 @@ radius = 65.00769
 [node name="moss_golem" type="CharacterBody2D" unique_id=941946311]
 scale = Vector2(2, 2)
 script = ExtResource("1_7nmit")
+speed = 30.0
+max_health = 100
+attack_range = 70.0
+attack_cooldown = 2.5
+attack_windup = 0.6
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=889988612]
 sprite_frames = SubResource("SpriteFrames_h0f3k")

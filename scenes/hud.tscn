@@ -4,54 +4,48 @@
 [ext_resource type="Script" uid="uid://1khnuuldcqni" path="res://scripts/hud.gd" id="1_oo0fn"]
 [ext_resource type="FontFile" uid="uid://i0n1pvosvr2c" path="res://assets/images/font/MagicSchoolOne.ttf" id="3_5ysmq"]
 [ext_resource type="Texture2D" uid="uid://c3qdspgl41hhw" path="res://assets/images/inventory/UI_TravelBook_Spritesheet01a.png" id="3_6fi6k"]
+[ext_resource type="Texture2D" uid="uid://bpavm0n72igxr" path="res://assets/images/spells/fire.png" id="5_mphia"]
+[ext_resource type="Texture2D" uid="uid://bs6xwi52hhxtq" path="res://assets/images/spells/earth.png" id="6_0m4u7"]
+[ext_resource type="Texture2D" uid="uid://2i2wxrdiyywf" path="res://assets/images/spells/ice.png" id="7_apjy4"]
+[ext_resource type="Texture2D" uid="uid://dss6caf1d5xiv" path="res://assets/images/spells/wind.png" id="8_5n1hp"]
+[ext_resource type="Texture2D" uid="uid://b75hb06s14kj" path="res://assets/images/spells/black_hole.png" id="9_eld54"]
+[ext_resource type="Texture2D" uid="uid://dyw11slexpcfx" path="res://assets/images/spells/meteorite.png" id="10_3swnk"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ahhtf"]
-bg_color = Color(0.5294118, 0.14117648, 0.5294118, 0.26666668)
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_apjy4"]
+bg_color = Color(0.5294118, 0.14117648, 0.5294118, 0.3137255)
 border_width_left = 2
 border_width_top = 2
 border_width_right = 2
 border_width_bottom = 2
-border_color = Color(0.7254902, 0.64705884, 1, 1)
+border_color = Color(0.8352941, 0.5176471, 0, 0.63529414)
 corner_radius_top_left = 3
 corner_radius_top_right = 3
 corner_radius_bottom_right = 3
 corner_radius_bottom_left = 3
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_oo0fn"]
-bg_color = Color(0.6, 0.6, 0.6, 0)
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5n1hp"]
+bg_color = Color(0.21960784, 0.13725491, 0.24705882, 1)
 border_width_left = 2
 border_width_top = 2
 border_width_right = 2
 border_width_bottom = 2
-border_color = Color(1, 1, 1, 1)
+border_color = Color(0.8352941, 0.5176471, 0, 0.63529414)
 corner_radius_top_left = 3
 corner_radius_top_right = 3
 corner_radius_bottom_right = 3
 corner_radius_bottom_left = 3
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5ysmq"]
-bg_color = Color(0.6, 0.6, 0.6, 0)
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_eld54"]
+bg_color = Color(0.8392157, 0.37254903, 0.6862745, 1)
 border_width_left = 2
 border_width_top = 2
 border_width_right = 2
 border_width_bottom = 2
-border_color = Color(1, 1, 1, 1)
+border_color = Color(0.8352941, 0.5176471, 0, 0.63529414)
 corner_radius_top_left = 3
 corner_radius_top_right = 3
 corner_radius_bottom_right = 3
 corner_radius_bottom_left = 3
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6fi6k"]
-bg_color = Color(0.6, 0.6, 0.6, 0)
-border_width_left = 3
-border_width_top = 3
-border_width_right = 3
-border_width_bottom = 3
-border_color = Color(1, 1, 1, 1)
-corner_radius_top_left = 4
-corner_radius_top_right = 4
-corner_radius_bottom_right = 4
-corner_radius_bottom_left = 4
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_uo2fv"]
 atlas = ExtResource("3_6fi6k")
@@ -145,86 +139,253 @@ corner_radius_top_right = 4
 corner_radius_bottom_right = 4
 corner_radius_bottom_left = 4
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_apjy4"]
-bg_color = Color(0.5294118, 0.14117648, 0.5294118, 0.3137255)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(0.8352941, 0.5176471, 0, 0.63529414)
-corner_radius_top_left = 3
-corner_radius_top_right = 3
-corner_radius_bottom_right = 3
-corner_radius_bottom_left = 3
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5n1hp"]
-bg_color = Color(0.21960784, 0.13725491, 0.24705882, 1)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(0.8352941, 0.5176471, 0, 0.63529414)
-corner_radius_top_left = 3
-corner_radius_top_right = 3
-corner_radius_bottom_right = 3
-corner_radius_bottom_left = 3
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_eld54"]
-bg_color = Color(0.8392157, 0.37254903, 0.6862745, 1)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(0.8352941, 0.5176471, 0, 0.63529414)
-corner_radius_top_left = 3
-corner_radius_top_right = 3
-corner_radius_bottom_right = 3
-corner_radius_bottom_left = 3
-
 [node name="hud" type="CanvasLayer" unique_id=145442079]
 script = ExtResource("1_oo0fn")
 
-[node name="encounterpopup" type="Control" parent="." unique_id=320709334]
-visible = false
-layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="Panel" type="Panel" parent="encounterpopup" unique_id=688374602]
-layout_mode = 1
+[node name="playerstatus" type="Panel" parent="." unique_id=1405599530]
 anchors_preset = -1
-offset_left = 424.0
-offset_top = 23.0
-offset_right = 797.0
-offset_bottom = 138.0
-theme_override_styles/panel = SubResource("StyleBoxFlat_ahhtf")
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 9.0
+offset_top = -712.0
+offset_right = 373.0
+offset_bottom = -569.0
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_apjy4")
 
-[node name="text" type="Label" parent="encounterpopup/Panel" unique_id=1388693002]
+[node name="healthlabel" type="Label" parent="playerstatus" unique_id=1707894572]
 layout_mode = 0
-offset_left = 10.0
-offset_top = 16.0
-offset_right = 304.0
-offset_bottom = 36.0
-theme_override_colors/font_color = Color(0.7254902, 0.64705884, 1, 1)
+offset_left = 110.0
+offset_top = 8.0
+offset_right = 260.0
+offset_bottom = 31.0
 theme_override_fonts/font = ExtResource("1_ahhtf")
 theme_override_font_sizes/font_size = 20
-text = "you encountered a creature!"
+text = "health: 100/100"
 
-[node name="continue" type="Button" parent="encounterpopup/Panel" unique_id=2111345543]
+[node name="manalabel" type="Label" parent="playerstatus" unique_id=1908399403]
 layout_mode = 0
-offset_left = 97.0
-offset_top = 60.0
-offset_right = 206.0
-offset_bottom = 91.0
-theme_override_colors/font_color = Color(0.7254902, 0.64705884, 1, 1)
+offset_left = 123.0
+offset_top = 71.0
+offset_right = 244.0
+offset_bottom = 94.0
 theme_override_fonts/font = ExtResource("1_ahhtf")
-theme_override_styles/normal = SubResource("StyleBoxFlat_oo0fn")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_5ysmq")
-theme_override_styles/hover = SubResource("StyleBoxFlat_6fi6k")
-text = "continue"
+theme_override_font_sizes/font_size = 20
+text = "mana: 50/50"
+
+[node name="healthbar" type="ProgressBar" parent="playerstatus" unique_id=390558676]
+custom_minimum_size = Vector2(250, 18)
+layout_mode = 0
+offset_left = 57.0
+offset_top = 36.0
+offset_right = 307.0
+offset_bottom = 63.0
+theme_override_styles/background = SubResource("StyleBoxFlat_5n1hp")
+theme_override_styles/fill = SubResource("StyleBoxFlat_eld54")
+step = 1.0
+value = 100.0
+show_percentage = false
+
+[node name="manabar" type="ProgressBar" parent="playerstatus" unique_id=118323148]
+custom_minimum_size = Vector2(250, 18)
+layout_mode = 0
+offset_left = 54.0
+offset_top = 102.0
+offset_right = 304.0
+offset_bottom = 129.0
+theme_override_styles/background = SubResource("StyleBoxFlat_5n1hp")
+theme_override_styles/fill = SubResource("StyleBoxFlat_eld54")
+step = 1.0
+value = 100.0
+show_percentage = false
+
+[node name="spellbar" type="Control" parent="." unique_id=546080871]
+layout_mode = 3
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -220.0
+offset_top = -117.0
+offset_right = 220.0
+offset_bottom = -25.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="fire" type="Button" parent="spellbar" unique_id=301081019]
+custom_minimum_size = Vector2(64, 82)
+layout_mode = 1
+anchors_preset = -1
+offset_left = 8.0
+offset_top = 5.0
+offset_right = 72.0
+offset_bottom = 87.0
+
+[node name="icon" type="TextureRect" parent="spellbar/fire" unique_id=1586677161]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 5.0
+offset_right = 56.0
+offset_bottom = 53.0
+texture = ExtResource("5_mphia")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="number" type="Label" parent="spellbar/fire" unique_id=2128800373]
+layout_mode = 0
+offset_top = 60.0
+offset_right = 64.0
+offset_bottom = 83.0
+theme_override_colors/font_color = Color(0.8352941, 0.5176471, 0, 0.63529414)
+theme_override_fonts/font = ExtResource("1_ahhtf")
+text = "1"
+horizontal_alignment = 1
+
+[node name="earth" type="Button" parent="spellbar" unique_id=1674977678]
+custom_minimum_size = Vector2(64, 82)
+layout_mode = 1
+anchors_preset = -1
+offset_left = 80.0
+offset_top = 5.0
+offset_right = 144.0
+offset_bottom = 87.0
+
+[node name="icon" type="TextureRect" parent="spellbar/earth" unique_id=1274096364]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 5.0
+offset_right = 56.0
+offset_bottom = 53.0
+texture = ExtResource("6_0m4u7")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="number" type="Label" parent="spellbar/earth" unique_id=960065542]
+layout_mode = 0
+offset_top = 60.0
+offset_right = 64.0
+offset_bottom = 83.0
+theme_override_colors/font_color = Color(0.8352941, 0.5176471, 0, 0.63529414)
+theme_override_fonts/font = ExtResource("1_ahhtf")
+text = "2"
+horizontal_alignment = 1
+
+[node name="ice" type="Button" parent="spellbar" unique_id=1860856905]
+custom_minimum_size = Vector2(64, 82)
+layout_mode = 1
+anchors_preset = -1
+offset_left = 152.0
+offset_top = 5.0
+offset_right = 216.0
+offset_bottom = 87.0
+
+[node name="icon" type="TextureRect" parent="spellbar/ice" unique_id=355095413]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 5.0
+offset_right = 56.0
+offset_bottom = 53.0
+texture = ExtResource("7_apjy4")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="number" type="Label" parent="spellbar/ice" unique_id=297321124]
+layout_mode = 0
+offset_top = 60.0
+offset_right = 64.0
+offset_bottom = 83.0
+theme_override_colors/font_color = Color(0.8352941, 0.5176471, 0, 0.63529414)
+theme_override_fonts/font = ExtResource("1_ahhtf")
+text = "3"
+horizontal_alignment = 1
+
+[node name="wind" type="Button" parent="spellbar" unique_id=1634669092]
+custom_minimum_size = Vector2(64, 82)
+layout_mode = 1
+anchors_preset = -1
+offset_left = 224.0
+offset_top = 5.0
+offset_right = 288.0
+offset_bottom = 87.0
+
+[node name="icon" type="TextureRect" parent="spellbar/wind" unique_id=207089668]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 5.0
+offset_right = 56.0
+offset_bottom = 53.0
+texture = ExtResource("8_5n1hp")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="number" type="Label" parent="spellbar/wind" unique_id=92875309]
+layout_mode = 0
+offset_top = 60.0
+offset_right = 64.0
+offset_bottom = 83.0
+theme_override_colors/font_color = Color(0.8352941, 0.5176471, 0, 0.63529414)
+theme_override_fonts/font = ExtResource("1_ahhtf")
+text = "4"
+horizontal_alignment = 1
+
+[node name="black_hole" type="Button" parent="spellbar" unique_id=374217697]
+custom_minimum_size = Vector2(64, 82)
+layout_mode = 1
+anchors_preset = -1
+offset_left = 296.0
+offset_top = 5.0
+offset_right = 360.0
+offset_bottom = 87.0
+
+[node name="icon" type="TextureRect" parent="spellbar/black_hole" unique_id=246358026]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 5.0
+offset_right = 56.0
+offset_bottom = 53.0
+texture = ExtResource("9_eld54")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="number" type="Label" parent="spellbar/black_hole" unique_id=538362042]
+layout_mode = 0
+offset_top = 60.0
+offset_right = 64.0
+offset_bottom = 83.0
+theme_override_colors/font_color = Color(0.8352941, 0.5176471, 0, 0.63529414)
+theme_override_fonts/font = ExtResource("1_ahhtf")
+text = "5"
+horizontal_alignment = 1
+
+[node name="meteorite" type="Button" parent="spellbar" unique_id=1001042503]
+custom_minimum_size = Vector2(64, 82)
+layout_mode = 1
+anchors_preset = -1
+offset_left = 368.0
+offset_top = 5.0
+offset_right = 432.0
+offset_bottom = 87.0
+
+[node name="icon" type="TextureRect" parent="spellbar/meteorite" unique_id=467560251]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 5.0
+offset_right = 56.0
+offset_bottom = 53.0
+texture = ExtResource("10_3swnk")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="number" type="Label" parent="spellbar/meteorite" unique_id=251272862]
+layout_mode = 0
+offset_top = 60.0
+offset_right = 64.0
+offset_bottom = 83.0
+theme_override_colors/font_color = Color(0.8352941, 0.5176471, 0, 0.63529414)
+theme_override_fonts/font = ExtResource("1_ahhtf")
+text = "6"
+horizontal_alignment = 1
 
 [node name="inventorypanel" type="Control" parent="." unique_id=1339694572]
 visible = false
@@ -399,62 +560,5 @@ theme_override_styles/normal = SubResource("StyleBoxFlat_0i1j5")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_mphia")
 theme_override_styles/hover = SubResource("StyleBoxFlat_0m4u7")
 text = "close"
-
-[node name="playerstatus" type="Panel" parent="." unique_id=1405599530]
-anchors_preset = -1
-anchor_top = 1.0
-anchor_bottom = 1.0
-offset_left = 9.0
-offset_top = -712.0
-offset_right = 373.0
-offset_bottom = -569.0
-grow_vertical = 0
-theme_override_styles/panel = SubResource("StyleBoxFlat_apjy4")
-
-[node name="healthlabel" type="Label" parent="playerstatus" unique_id=1707894572]
-layout_mode = 0
-offset_left = 110.0
-offset_top = 8.0
-offset_right = 260.0
-offset_bottom = 31.0
-theme_override_fonts/font = ExtResource("1_ahhtf")
-theme_override_font_sizes/font_size = 20
-text = "health: 100/100"
-
-[node name="manalabel" type="Label" parent="playerstatus" unique_id=1908399403]
-layout_mode = 0
-offset_left = 123.0
-offset_top = 71.0
-offset_right = 244.0
-offset_bottom = 94.0
-theme_override_fonts/font = ExtResource("1_ahhtf")
-theme_override_font_sizes/font_size = 20
-text = "mana: 50/50"
-
-[node name="healthbar" type="ProgressBar" parent="playerstatus" unique_id=390558676]
-custom_minimum_size = Vector2(250, 18)
-layout_mode = 0
-offset_left = 57.0
-offset_top = 36.0
-offset_right = 307.0
-offset_bottom = 63.0
-theme_override_styles/background = SubResource("StyleBoxFlat_5n1hp")
-theme_override_styles/fill = SubResource("StyleBoxFlat_eld54")
-step = 1.0
-value = 100.0
-show_percentage = false
-
-[node name="manabar" type="ProgressBar" parent="playerstatus" unique_id=118323148]
-custom_minimum_size = Vector2(250, 18)
-layout_mode = 0
-offset_left = 54.0
-offset_top = 102.0
-offset_right = 304.0
-offset_bottom = 129.0
-theme_override_styles/background = SubResource("StyleBoxFlat_5n1hp")
-theme_override_styles/fill = SubResource("StyleBoxFlat_eld54")
-step = 1.0
-value = 100.0
-show_percentage = false
 
 [connection signal="pressed" from="inventorypanel/closebutton" to="." method="_on_closebutton_pressed"]

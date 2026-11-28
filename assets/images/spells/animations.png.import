@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b75hb06s14kj"
-path="res://.godot/imported/black_hole.png-9962769ddee3227216e9c1a5e7df5016.ctex"
+uid="uid://b2jmss4joxii5"
+path="res://.godot/imported/animations.png-5c59e12d72c00ce6f65b572e59441f02.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/images/battle/black_hole.png"
-dest_files=["res://.godot/imported/black_hole.png-9962769ddee3227216e9c1a5e7df5016.ctex"]
+source_file="res://assets/images/spells/animations.png"
+dest_files=["res://.godot/imported/animations.png-5c59e12d72c00ce6f65b572e59441f02.ctex"]
 
 [params]
 

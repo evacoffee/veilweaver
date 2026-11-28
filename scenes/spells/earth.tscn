@@ -1,0 +1,100 @@
+[gd_scene format=3 uid="uid://c861tiwtk3gkm"]
+
+[ext_resource type="Texture2D" uid="uid://b2jmss4joxii5" path="res://assets/images/spells/animations.png" id="1_gy5hh"]
+[ext_resource type="Script" uid="uid://dvtxehhp8iasi" path="res://scripts/spell.gd" id="2_ywave"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ywave"]
+atlas = ExtResource("1_gy5hh")
+region = Rect2(71, 0, 71, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_utdun"]
+atlas = ExtResource("1_gy5hh")
+region = Rect2(71, 64, 71, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_11kv1"]
+atlas = ExtResource("1_gy5hh")
+region = Rect2(71, 128, 71, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u7e4p"]
+atlas = ExtResource("1_gy5hh")
+region = Rect2(71, 192, 71, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ey20n"]
+atlas = ExtResource("1_gy5hh")
+region = Rect2(71, 256, 71, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pxaax"]
+atlas = ExtResource("1_gy5hh")
+region = Rect2(71, 320, 71, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mr6b3"]
+atlas = ExtResource("1_gy5hh")
+region = Rect2(71, 384, 71, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mwp8l"]
+atlas = ExtResource("1_gy5hh")
+region = Rect2(71, 448, 71, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_q14ly"]
+atlas = ExtResource("1_gy5hh")
+region = Rect2(71, 512, 71, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2lowj"]
+atlas = ExtResource("1_gy5hh")
+region = Rect2(71, 576, 71, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_sb0hn"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ywave")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_utdun")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_11kv1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_u7e4p")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ey20n")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pxaax")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mr6b3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mwp8l")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_q14ly")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2lowj")
+}],
+"loop": 0,
+"name": &"earth",
+"speed": 10.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ae03c"]
+radius = 26.172504
+
+[node name="earth" type="Area2D" unique_id=966234489]
+script = ExtResource("2_ywave")
+spell_id = "earth"
+damage = 35
+mana_cost = 18
+speed = 220.0
+max_distance = 350.0
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=592849250]
+sprite_frames = SubResource("SpriteFrames_sb0hn")
+animation = &"earth"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=629015232]
+shape = SubResource("CircleShape2D_ae03c")

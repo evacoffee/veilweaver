@@ -474,6 +474,12 @@ radius = 41.003048
 [node name="owlbear_cub" type="CharacterBody2D" unique_id=709835175]
 scale = Vector2(2, 2)
 script = ExtResource("1_g1lu2")
+speed = 60.0
+max_health = 75
+damage = 8
+attack_range = 70.0
+attack_cooldown = 2.5
+attack_windup = 0.6
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1115230791]
 sprite_frames = SubResource("SpriteFrames_1iy0d")

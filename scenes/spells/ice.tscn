@@ -1,0 +1,101 @@
+[gd_scene format=3 uid="uid://cuyjeha74qpef"]
+
+[ext_resource type="Texture2D" uid="uid://b2jmss4joxii5" path="res://assets/images/spells/animations.png" id="1_x218v"]
+[ext_resource type="Script" uid="uid://dvtxehhp8iasi" path="res://scripts/spell.gd" id="2_kv8ka"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kv8ka"]
+atlas = ExtResource("1_x218v")
+region = Rect2(142, 0, 71, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2bh8v"]
+atlas = ExtResource("1_x218v")
+region = Rect2(142, 64, 71, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l30cd"]
+atlas = ExtResource("1_x218v")
+region = Rect2(142, 128, 71, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yyxo4"]
+atlas = ExtResource("1_x218v")
+region = Rect2(142, 192, 71, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_frvti"]
+atlas = ExtResource("1_x218v")
+region = Rect2(142, 256, 71, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uyuvt"]
+atlas = ExtResource("1_x218v")
+region = Rect2(142, 320, 71, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cmnbn"]
+atlas = ExtResource("1_x218v")
+region = Rect2(142, 384, 71, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vplyr"]
+atlas = ExtResource("1_x218v")
+region = Rect2(142, 448, 71, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nf3qm"]
+atlas = ExtResource("1_x218v")
+region = Rect2(142, 512, 71, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_036f0"]
+atlas = ExtResource("1_x218v")
+region = Rect2(142, 576, 71, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_sb0hn"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kv8ka")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2bh8v")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l30cd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yyxo4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_frvti")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uyuvt")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cmnbn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vplyr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nf3qm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_036f0")
+}],
+"loop": 0,
+"name": &"ice",
+"speed": 10.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_gy5hh"]
+radius = 28.071337
+
+[node name="ice" type="Area2D" unique_id=857105409]
+script = ExtResource("2_kv8ka")
+spell_id = "ice"
+damage = 18
+mana_cost = 12
+speed = 300.0
+max_distance = 450.0
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1795511817]
+sprite_frames = SubResource("SpriteFrames_sb0hn")
+animation = &"ice"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1613362805]
+position = Vector2(9, -1)
+shape = SubResource("CircleShape2D_gy5hh")
