@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://bi24m8xwes3m3"]
+
+[ext_resource type="FontFile" uid="uid://dws2fbb3c5a6k" path="res://assets/images/font/PixelifySans-Bold.otf" id="1_4ij56"]
+[ext_resource type="Script" uid="uid://i4u5gl5dmnn5" path="res://scripts/workbench.gd" id="1_5602k"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_1iy0d"]
+radius = 100.0
+
+[node name="workbench" type="Area2D" unique_id=1268450191]
+script = ExtResource("1_5602k")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=649297800]
+shape = SubResource("CircleShape2D_1iy0d")
+
+[node name="promt" type="Label" parent="." unique_id=2085395250]
+visible = false
+anchors_preset = -1
+offset_left = -37.0
+offset_top = -7.0
+offset_right = 63.0
+offset_bottom = 8.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("1_4ij56")
+theme_override_font_sizes/font_size = 14
+text = "press e to use"

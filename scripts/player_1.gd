@@ -40,6 +40,10 @@ var current_health = 100
 var current_mana = 100
 var max_mana = 100
 
+@export_group("Mana Regeneration")
+@export var mana_regen_rate: float = 2.0
+var mana_regen_timer: float = 0.0
+
 var facing = "_front"
 
 func _ready() -> void:
@@ -77,6 +81,8 @@ func _physics_process(delta):
 		velocity = direction * SPEED
 		
 	move_and_slide()
+	
+	regenerate_mana(delta)
 	
 	check_nearby_enemies()
 	update_animation(direction)
@@ -118,6 +124,16 @@ func use_mana(amount: int) -> bool:
 func restore_mana(amount: int):
 	current_mana = clampi(current_mana + amount, 0, max_mana)
 	update_stats()
+
+func regenerate_mana(delta: float):
+	if current_mana >= max_mana:
+		return
+	
+	mana_regen_timer += delta
+	
+	if mana_regen_timer >= 1.0:
+		mana_regen_timer -= 1.0
+		restore_mana(int(mana_regen_rate))
 
 # -------------------
 # hud ups

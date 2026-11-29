@@ -25,6 +25,7 @@
 [ext_resource type="Script" uid="uid://b77v1k6g4xk2e" path="res://scripts/forestentrance.gd" id="23_kbuqd"]
 [ext_resource type="PackedScene" uid="uid://d1xftkymgtx1p" path="res://scenes/forest.tscn" id="24_hxukt"]
 [ext_resource type="AudioStream" uid="uid://dvs1mnkt5cykr" path="res://assets/audio/village.wav" id="25_6chju"]
+[ext_resource type="PackedScene" uid="uid://bi24m8xwes3m3" path="res://scenes/workbench.tscn" id="25_jhek2"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_hxukt"]
 resource_name = "nocoll"
@@ -1165,6 +1166,9 @@ metadata/_edit_group_ = true
 shape = SubResource("RectangleShape2D_v3dlt")
 
 [node name="playerspawn" type="Marker2D" parent="." unique_id=810624050]
+
+[node name="workbench" parent="." unique_id=1268450191 instance=ExtResource("25_jhek2")]
+position = Vector2(2757, 710)
 
 [node name="village_sound" type="AudioStreamPlayer" parent="." unique_id=1473361587]
 stream = ExtResource("25_6chju")

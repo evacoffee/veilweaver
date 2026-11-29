@@ -471,6 +471,30 @@ size = Vector2(16, 15)
 [sub_resource type="CircleShape2D" id="CircleShape2D_0wxd5"]
 radius = 41.003048
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_g1lu2"]
+bg_color = Color(1, 1, 0, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 0.8139678, 0.619942, 0.63529414)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_s64vx"]
+bg_color = Color(2.0383373e-05, 0.5949213, 0.118840225, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 0.8139678, 0.619942, 0.63529414)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
 [node name="owlbear_cub" type="CharacterBody2D" unique_id=709835175]
 scale = Vector2(2, 2)
 script = ExtResource("1_g1lu2")
@@ -494,3 +518,14 @@ shape = SubResource("RectangleShape2D_f3qjg")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="CollisionShape2D/Area2D" unique_id=367933093]
 shape = SubResource("CircleShape2D_0wxd5")
+
+[node name="healthbar" type="ProgressBar" parent="." unique_id=966779061]
+offset_left = -15.0
+offset_top = -15.5
+offset_right = 16.0
+offset_bottom = -11.5
+theme_override_styles/background = SubResource("StyleBoxFlat_g1lu2")
+theme_override_styles/fill = SubResource("StyleBoxFlat_s64vx")
+max_value = 50.0
+value = 50.0
+show_percentage = false

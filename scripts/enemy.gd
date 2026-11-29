@@ -13,6 +13,7 @@ extends CharacterBody2D
 @export var attack_windup: float = 0.35
 
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
+@onready var health_bar: ProgressBar = $healthbar
 
 var current_health: int
 var player: Node2D
@@ -28,6 +29,9 @@ var attack_timer: float = 0.0
 
 func _ready():
 	current_health = max_health
+	
+	health_bar.max_value = max_health
+	health_bar.value = current_health
 	
 	player = get_tree().get_first_node_in_group("player")
 	
@@ -156,6 +160,8 @@ func take_damage(amount: int, source_position: Vector2 = Vector2.ZERO):
 		return
 		
 	current_health = maxi(0, current_health - amount)
+	
+	health_bar.value = current_health
 	
 	if source_position != Vector2.ZERO:
 		update_facing(source_position - global_position)
