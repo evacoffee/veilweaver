@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://23r0nkscatw2"]
+
+[ext_resource type="Script" uid="uid://crgiota455s7n" path="res://scripts/talkingtree.gd" id="1_2j34g"]
+[ext_resource type="FontFile" uid="uid://dws2fbb3c5a6k" path="res://assets/images/font/PixelifySans-Bold.otf" id="1_kl1tn"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_0oc5w"]
+radius = 200.0
+
+[node name="talkingtree" type="Area2D" unique_id=677178104]
+script = ExtResource("1_2j34g")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=810900495]
+shape = SubResource("CircleShape2D_0oc5w")
+
+[node name="Panel" type="Panel" parent="." unique_id=590172097]
+visible = false
+offset_left = -90.0
+offset_top = -115.0
+offset_right = 90.0
+offset_bottom = -40.0
+
+[node name="Label" type="Label" parent="Panel" unique_id=1333215582]
+layout_mode = 1
+anchors_preset = -1
+offset_left = 14.0
+offset_top = 8.0
+offset_right = 165.0
+offset_bottom = 31.0
+theme_override_fonts/font = ExtResource("1_kl1tn")
+text = "hey want to leave?"
+
+[node name="homebutton" type="Button" parent="Panel" unique_id=1731302475]
+layout_mode = 1
+anchors_preset = -1
+offset_left = 11.0
+offset_top = 35.0
+offset_right = 167.0
+offset_bottom = 60.0
+theme_override_colors/font_color = Color(0.7930175, 0.0004893935, 0.79301196, 1)
+theme_override_fonts/font = ExtResource("1_kl1tn")
+text = "return to village...."

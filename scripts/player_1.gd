@@ -53,6 +53,20 @@ func _ready() -> void:
 		add_collision_exception_with(cat)
 		
 	stats_changed.emit(current_health, max_health, current_mana, max_mana)
+	
+	print("player ready!")
+
+
+func move_to_village_spawn():
+	var spawn = get_tree().current_scene.find_child("playerspawn", true, false)
+
+	if spawn:
+		global_position = spawn.global_position
+		print("SUCCESS! Spawned at: ", spawn.global_position)
+	else:
+		print("ERROR! playerspawn was not found!")
+
+	get_tree().remove_meta("return_to_village")
 
 func _physics_process(delta):
 	if is_dead:
@@ -91,23 +105,64 @@ func _physics_process(delta):
 # ehalth
 # -------------------
 func take_damage(amount: int):
+	if is_dead:
+		return
+		
+	print("player took damage: ", amount)
+	
 	current_health = clampi(current_health - amount, 0, max_health)
+	print("current health: ", current_health)
 	
 	update_stats()
 	
 	if current_health <= 0:
+		print("player health reached zero!")
 		die()
 
 func die():
 	if is_dead:
 		return
-	
+		
 	is_dead = true
 	velocity = Vector2.ZERO
 	can_cast_spells = false
 	
 	await get_tree().create_timer(1.5).timeout
-	get_tree().change_scene_to_file("res://scenes/village.tscn")
+	
+	var main = get_tree().current_scene
+	var level_root = main.get_node_or_null("levelroot")
+	
+	if level_root == null:
+		push_error("Could not find levelroot!")
+		return
+		
+	var village_scene = preload("res://scenes/village.tscn")
+	var new_village = village_scene.instantiate()
+	
+	for child in level_root.get_children():
+		child.queue_free()
+		
+	level_root.add_child(new_village)
+	
+	await get_tree().process_frame
+	
+	var spawn = new_village.find_child("playerspawn", true, false)
+	
+	if spawn:
+		global_position = spawn.global_position
+		print("respawned at: ", spawn.global_position)
+	else:
+		push_error("could not find playerspawn")
+		
+	current_health = max_health
+	current_mana = max_mana
+	is_dead = false
+	can_cast_spells = true
+	is_in_combat = false
+	nearby_enemy = null
+	velocity = Vector2.ZERO
+	
+	update_stats()
 
 # -------------------
 # mana
