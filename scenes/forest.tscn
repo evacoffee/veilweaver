@@ -11,6 +11,7 @@
 [ext_resource type="PackedScene" uid="uid://np3qfjee1bk4" path="res://scenes/enemies/jackalope.tscn" id="7_cf55d"]
 [ext_resource type="PackedScene" uid="uid://5i2svvuu1ceg" path="res://scenes/collectible.tscn" id="8_ercsu"]
 [ext_resource type="AudioStream" uid="uid://cyh6wmsp4x1lp" path="res://assets/audio/forest.wav" id="10_3knxq"]
+[ext_resource type="PackedScene" uid="uid://23r0nkscatw2" path="res://scenes/talkingtree.tscn" id="11_j3csf"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_0afsd"]
 resource_name = "nocoll"
@@ -2451,6 +2452,9 @@ shape = SubResource("RectangleShape2D_f3qjg")
 
 [node name="playerspawn" type="Marker2D" parent="." unique_id=2051727472]
 position = Vector2(917, 570)
+
+[node name="talkingtree" parent="." unique_id=677178104 instance=ExtResource("11_j3csf")]
+position = Vector2(950, 480)
 
 [node name="forest_sound" type="AudioStreamPlayer" parent="." unique_id=290203372]
 stream = ExtResource("10_3knxq")
