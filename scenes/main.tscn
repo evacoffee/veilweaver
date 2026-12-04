@@ -15,6 +15,9 @@ color = Color(0.33333334, 0.3372549, 0.41960785, 1)
 
 [node name="village" parent="levelroot" unique_id=1095889006 instance=ExtResource("3_sugp2")]
 
+[node name="playerspawn" type="Marker2D" parent="." unique_id=1588760027]
+position = Vector2(2608, 739)
+
 [node name="player_1" parent="." unique_id=1510251072 instance=ExtResource("1_o5qli")]
 position = Vector2(2610, 729)
 

@@ -1,8 +1,17 @@
 extends CanvasLayer
 
+@onready var workshop: CanvasLayer = $workshop
+@onready var workshop_grid: GridContainer = $workshop/book/leftpanel/MushroomGrid
 @onready var mushroomgrid: GridContainer = $inventorypanel/mushroomgrid
 @onready var slottemplate: TextureRect = $inventorypanel/mushroomgrid/slottemplate
 @onready var inventorypanel: Control = $inventorypanel
+
+@onready var recipe_title: Label = $workshop/book/rightpanel/recipetitle
+@onready var recipe_icon: TextureRect = $workshop/book/rightpanel/recipeicon
+@onready var recipe_description: Label = $workshop/book/rightpanel/recipedescription
+@onready var ingredients_title: Label = $workshop/book/rightpanel/ingredientstitle
+@onready var ingredients_grid: GridContainer = $workshop/book/rightpanel/ingredientsgrid
+@onready var craft_button: Button = $workshop/book/rightpanel/craftbuttom
 
 @onready var info_panel: Control = $inventorypanel/mushroominfopanel
 @onready var info_name: Label = $inventorypanel/mushroominfopanel/mushroomname
@@ -79,6 +88,10 @@ func _ready():
 	slottemplate.hide()
 	inventorypanel.hide()
 	info_panel.hide()
+	workshop.hide()
+	ingredients_title.hide()
+	ingredients_grid.hide()
+	craft_button.disabled = true
 	
 	for i in range(36):
 		var slot = slottemplate.duplicate()
@@ -92,6 +105,7 @@ func _ready():
 	MushroomManager.inventory_changed.connect(update_inventory)
 	
 	$inventorypanel/mushroominfopanel/closebutton.pressed.connect(_on_info_close_pressed)
+	$workshop/book/closebutton.pressed.connect(close_workshop)
 	
 	var player = get_tree().get_first_node_in_group("player")
 	
@@ -107,6 +121,7 @@ func _ready():
 	
 	update_spellbar()
 	update_inventory()
+	create_workshop_mushroom_grid()
 
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("inventory") and not event.is_echo():
@@ -280,3 +295,87 @@ func _unhandled_key_input(event: InputEvent) -> void:
 	if event.keycode >= KEY_1 and event.keycode <= KEY_6:
 		var index = event.keycode - KEY_1
 		select_spell(index)
+
+#----------------
+#workshop mush grid
+#-------------------
+func create_workshop_mushroom_grid():
+	var spritesheet = load("res://assets/images/collectables/sprites.png")
+	
+	for i in range(36):
+		var mushroom_type = "mushroom_" + str(i)
+		var saved_item = MushroomManager.inventory.get(mushroom_type, {})
+		var common_amount = 0
+		var rare_amount = 0
+		
+		if saved_item is Dictionary:
+			common_amount = int(saved_item.get("common", 0))
+			rare_amount = int(saved_item.get("rare", 0))
+		else:
+			common_amount = int(saved_item)
+			
+		var total_amount = common_amount + rare_amount
+		
+		var slot = TextureButton.new()
+		slot.name = "MushroomSlot_%02d" % i
+		slot.custom_minimum_size = Vector2(52, 52)
+		slot.ignore_texture_size = true
+		slot.stretch_mode = TextureButton.STRETCH_KEEP_ASPECT_CENTERED
+		slot.focus_mode = Control.FOCUS_NONE
+		
+		var atlas = AtlasTexture.new()
+		atlas.atlas = spritesheet
+		atlas.region = Rect2((i % 8) * 16, (i / 8) * 16, 16, 16)
+		
+		slot.texture_normal = atlas
+		
+		if total_amount == 0:
+			slot.modulate = Color(0.3, 0.3, 0.3, 1.0)
+			
+		workshop_grid.add_child(slot)
+		slot.pressed.connect(_on_workshop_mushroom_pressed.bind(i))
+		
+		var quantity = Label.new()
+		quantity.text = str(total_amount) if total_amount > 0 else ""
+		quantity.position = Vector2(32, 32)
+		quantity.size = Vector2(20, 18)
+		quantity.add_theme_font_size_override("font_size", 12)
+		quantity.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		
+		slot.add_child(quantity)
+
+func open_workshop():
+	workshop.show()
+
+func close_workshop():
+	workshop.hide()
+
+func _on_workshop_mushroom_pressed(index: int):
+	var  mushroom_type = "mushroom_" + str(index)
+	
+	var details = mushroom_data.get(index, {
+		"name":"Unknown Mushroom",
+		"description": "No information avalible."
+	})
+	
+	recipe_title.text = details["name"]
+	recipe_description.text = details["description"]
+	
+	var atlas = AtlasTexture.new()
+	atlas.atlas = load("res://assets/images/collectables/sprites.png")
+	atlas.region = Rect2((index % 8) * 16,(index / 8) * 16,16,16)
+	
+	recipe_icon.texture = atlas
+	
+	var saved_item = MushroomManager.inventory.get(mushroom_type, {})
+	var common_amount = 0
+	var rare_amount = 0
+	
+	if saved_item is Dictionary:
+		common_amount = int(saved_item.get("common", 0))
+		rare_amount = int(saved_item.get("rare", 0))
+	else:
+		common_amount = int(saved_item)
+		
+	print("Selected: ", details["name"])
+	print("Common: ", common_amount, " | Rare: ", rare_amount)

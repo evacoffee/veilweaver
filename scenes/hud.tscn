@@ -11,6 +11,29 @@
 [ext_resource type="Texture2D" uid="uid://b75hb06s14kj" path="res://assets/images/spells/black_hole.png" id="9_eld54"]
 [ext_resource type="Texture2D" uid="uid://dyw11slexpcfx" path="res://assets/images/spells/meteorite.png" id="10_3swnk"]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3swnk"]
+bg_color = Color(0.56078434, 0, 0.56078434, 0.16470589)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qkknv"]
+bg_color = Color(1, 0, 1, 0.14509805)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.8139678, 0.619942, 0.63529414)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_apjy4"]
 bg_color = Color(0.5294118, 0.14117648, 0.5294118, 0.3137255)
 border_width_left = 2
@@ -139,8 +162,104 @@ corner_radius_top_right = 4
 corner_radius_bottom_right = 4
 corner_radius_bottom_left = 4
 
-[node name="hud" type="CanvasLayer" unique_id=145442079]
+[node name="hud" type="CanvasLayer" unique_id=145442079 groups=["hud"]]
 script = ExtResource("1_oo0fn")
+
+[node name="workshop" type="CanvasLayer" parent="." unique_id=652827108]
+
+[node name="book" type="Panel" parent="workshop" unique_id=1709720977]
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -493.0
+offset_top = -259.0
+offset_right = 507.0
+offset_bottom = 241.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_3swnk")
+
+[node name="leftpanel" type="Panel" parent="workshop/book" unique_id=970409004]
+layout_mode = 1
+anchors_preset = -1
+offset_left = 32.0
+offset_top = 23.0
+offset_right = 482.0
+offset_bottom = 473.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_qkknv")
+
+[node name="inventorytitle" type="Label" parent="workshop/book/leftpanel" unique_id=244130558]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -98.0
+offset_top = 14.0
+offset_right = 98.0
+offset_bottom = 54.0
+grow_horizontal = 2
+theme_override_fonts/font = ExtResource("1_ahhtf")
+theme_override_font_sizes/font_size = 40
+text = "inventory"
+
+[node name="MushroomGrid" type="GridContainer" parent="workshop/book/leftpanel" unique_id=449409088]
+layout_mode = 1
+anchors_preset = -1
+offset_left = 37.0
+offset_top = 72.0
+offset_right = 443.0
+offset_bottom = 427.0
+theme_override_constants/h_separation = 10
+theme_override_constants/v_separation = 10
+columns = 6
+
+[node name="rightpanel" type="Panel" parent="workshop/book" unique_id=1661673935]
+layout_mode = 1
+anchors_preset = -1
+offset_left = 519.0
+offset_top = 22.0
+offset_right = 969.0
+offset_bottom = 472.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_qkknv")
+
+[node name="recipetitle" type="Label" parent="workshop/book/rightpanel" unique_id=1613530241]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 15.0
+offset_right = 430.0
+offset_bottom = 50.0
+
+[node name="recipeicon" type="TextureRect" parent="workshop/book/rightpanel" unique_id=1382508571]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="recipedescription" type="Label" parent="workshop/book/rightpanel" unique_id=1636814531]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+
+[node name="ingredientstitle" type="Label" parent="workshop/book/rightpanel" unique_id=1049049155]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+
+[node name="ingredientsgrid" type="GridContainer" parent="workshop/book/rightpanel" unique_id=793752219]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="craftbuttom" type="Button" parent="workshop/book/rightpanel" unique_id=295400406]
+layout_mode = 0
+offset_right = 8.0
+offset_bottom = 8.0
+
+[node name="closebutton" type="Button" parent="workshop/book" unique_id=2086210565]
+layout_mode = 0
+offset_right = 8.0
+offset_bottom = 8.0
 
 [node name="playerstatus" type="Panel" parent="." unique_id=1405599530]
 anchors_preset = -1

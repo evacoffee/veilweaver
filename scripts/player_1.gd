@@ -52,21 +52,20 @@ func _ready() -> void:
 	if cat:
 		add_collision_exception_with(cat)
 		
-	stats_changed.emit(current_health, max_health, current_mana, max_mana)
+	move_to_village_spawn()
 	
-	print("player ready!")
-
+	stats_changed.emit(current_health, max_health, current_mana, max_mana)
 
 func move_to_village_spawn():
-	var spawn = get_tree().current_scene.find_child("playerspawn", true, false)
-
+	var main = get_tree().current_scene
+	
+	if main == null:
+		return
+	
+	var spawn = main.get_node_or_null("playerspawn")
+	
 	if spawn:
 		global_position = spawn.global_position
-		print("SUCCESS! Spawned at: ", spawn.global_position)
-	else:
-		print("ERROR! playerspawn was not found!")
-
-	get_tree().remove_meta("return_to_village")
 
 func _physics_process(delta):
 	if is_dead:
@@ -108,15 +107,12 @@ func take_damage(amount: int):
 	if is_dead:
 		return
 		
-	print("player took damage: ", amount)
 	
 	current_health = clampi(current_health - amount, 0, max_health)
-	print("current health: ", current_health)
 	
 	update_stats()
 	
 	if current_health <= 0:
-		print("player health reached zero!")
 		die()
 
 func die():
@@ -136,8 +132,15 @@ func die():
 		push_error("Could not find levelroot!")
 		return
 		
+	var old_level = level_root.get_child(0)
+	var old_transform = old_level.transform
+	
+	if old_level.name.to_lower().contains("forest"):
+		lose_random_mushrooms(5)
+	
 	var village_scene = preload("res://scenes/village.tscn")
 	var new_village = village_scene.instantiate()
+	new_village.transform = old_transform
 	
 	for child in level_root.get_children():
 		child.queue_free()
@@ -146,13 +149,13 @@ func die():
 	
 	await get_tree().process_frame
 	
-	var spawn = new_village.find_child("playerspawn", true, false)
+	var spawn = main.get_node_or_null("playerspawn")
 	
 	if spawn:
 		global_position = spawn.global_position
-		print("respawned at: ", spawn.global_position)
+		print("Respawned at: ", global_position)
 	else:
-		push_error("could not find playerspawn")
+		push_error("Could not find playerspawn in main!")
 		
 	current_health = max_health
 	current_mana = max_mana
@@ -163,6 +166,35 @@ func die():
 	velocity = Vector2.ZERO
 	
 	update_stats()
+
+
+func lose_random_mushrooms(amount: int = 5):
+	var available_mushrooms: Array = []
+	
+	for mushroom_type in MushroomManager.inventory.keys():
+		var counts = MushroomManager.inventory[mushroom_type]
+		
+		for rarity in ["common", "rare"]:
+			var count = int(counts.get(rarity, 0))
+			
+			for i in range(count):
+				available_mushrooms.append({"type": mushroom_type, "rarity": rarity})
+				
+	var lost = mini(amount, available_mushrooms.size())
+	
+	for i in range(lost):
+		var random_index = randi_range(0, available_mushrooms.size() - 1)
+		var mushroom = available_mushrooms[random_index]
+		
+		var mushroom_type = mushroom["type"]
+		var rarity = mushroom["rarity"]
+		
+		MushroomManager.inventory[mushroom_type][rarity] -= 1
+		
+		available_mushrooms.remove_at(random_index)
+		
+	MushroomManager.inventory_changed.emit()
+	MushroomManager.save_data()
 
 # -------------------
 # mana
@@ -296,3 +328,39 @@ func update_animation(direction):
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("cast_spell"):
 		cast_spell()
+
+#------------
+#talking tree thingy 
+#---------------
+func return_to_village():
+	var main = get_tree().current_scene
+	var level_root = main.get_node_or_null("levelroot")
+	
+	if level_root == null:
+		push_error("could not find levelroot")
+		return
+		
+	if level_root.get_child_count() == 0:
+		push_error(";evelroot has no current level")
+		return
+		
+	var old_level = level_root.get_child(0)
+	var old_transform = old_level.transform
+	
+	var village_scene = preload("res://scenes/village.tscn")
+	var new_village = village_scene.instantiate()
+	new_village.transform = old_transform
+	
+	for child in level_root.get_children():
+		level_root.remove_child(child)
+		child.queue_free()
+		
+	level_root.add_child(new_village)
+	
+	await get_tree().process_frame
+	
+	move_to_village_spawn()
+	
+	velocity = Vector2.ZERO
+	is_in_combat = false
+	nearby_enemy = null
