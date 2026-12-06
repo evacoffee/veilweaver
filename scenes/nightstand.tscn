@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://c5xstr7h4afk5"]
+
+[ext_resource type="Script" uid="uid://dmhnb4pj4rvmo" path="res://scripts/nightstand.gd" id="1_hy1f1"]
+[ext_resource type="FontFile" uid="uid://dws2fbb3c5a6k" path="res://assets/images/font/PixelifySans-Bold.otf" id="1_mvhle"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_r15ec"]
+radius = 100.0
+
+[node name="nightstand" type="Area2D" unique_id=172303184]
+script = ExtResource("1_hy1f1")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1422131580]
+shape = SubResource("CircleShape2D_r15ec")
+
+[node name="prompt" type="Label" parent="." unique_id=1809039965]
+offset_left = -83.0
+offset_top = 34.0
+offset_right = 83.0
+offset_bottom = 47.0
+theme_override_fonts/font = ExtResource("1_mvhle")
+theme_override_font_sizes/font_size = 12
+text = "press e to see instructions"

@@ -64,56 +64,28 @@ stretch_mode = 5
 
 [node name="title" type="Label" parent="." unique_id=1993322227]
 layout_mode = 0
-offset_left = 205.0
-offset_top = 19.0
-offset_right = 1076.0
-offset_bottom = 461.0
+offset_left = 65.0
+offset_top = 24.0
+offset_right = 1226.0
+offset_bottom = 613.0
 theme_override_colors/font_color = Color(0.8, 0.34117648, 0.8, 1)
 theme_override_fonts/font = ExtResource("2_tt55a")
-theme_override_font_sizes/font_size = 300
+theme_override_font_sizes/font_size = 400
 text = "veilweaver"
 
 [node name="play" type="Button" parent="." unique_id=267521902]
 layout_mode = 1
 anchors_preset = -1
-offset_left = 597.0
-offset_top = 406.0
-offset_right = 704.0
-offset_bottom = 450.0
+offset_left = 574.0
+offset_top = 563.0
+offset_right = 741.0
+offset_bottom = 627.0
 theme_override_fonts/font = ExtResource("3_t7v6v")
-theme_override_font_sizes/font_size = 40
+theme_override_font_sizes/font_size = 60
 theme_override_styles/normal = SubResource("StyleBoxFlat_1iy0d")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_f3qjg")
 theme_override_styles/hover = SubResource("StyleBoxFlat_vhq0s")
 text = "play"
-
-[node name="continue" type="Button" parent="." unique_id=1229779008]
-layout_mode = 1
-anchors_preset = -1
-offset_left = 544.0
-offset_top = 495.0
-offset_right = 751.0
-offset_bottom = 539.0
-theme_override_fonts/font = ExtResource("3_t7v6v")
-theme_override_font_sizes/font_size = 40
-theme_override_styles/normal = SubResource("StyleBoxFlat_1iy0d")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_f3qjg")
-theme_override_styles/hover = SubResource("StyleBoxFlat_vhq0s")
-text = "continue"
-
-[node name="controls_settings" type="Button" parent="." unique_id=646421948]
-layout_mode = 1
-anchors_preset = -1
-offset_left = 442.0
-offset_top = 587.0
-offset_right = 853.0
-offset_bottom = 631.0
-theme_override_fonts/font = ExtResource("3_t7v6v")
-theme_override_font_sizes/font_size = 40
-theme_override_styles/normal = SubResource("StyleBoxFlat_1iy0d")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_f3qjg")
-theme_override_styles/hover = SubResource("StyleBoxFlat_vhq0s")
-text = "controls/settings"
 
 [node name="titlemusic" type="AudioStreamPlayer" parent="." unique_id=695786501]
 stream = ExtResource("5_vhbaf")

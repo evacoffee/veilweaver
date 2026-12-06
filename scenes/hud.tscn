@@ -34,6 +34,42 @@ corner_radius_top_right = 6
 corner_radius_bottom_right = 6
 corner_radius_bottom_left = 6
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_uxdf7"]
+bg_color = Color(1, 0.8139678, 0.619942, 0.63529414)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.5605729, 0.00022698462, 0.56056887, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5357l"]
+bg_color = Color(1, 0.8139678, 0.619942, 0.63529414)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.5605729, 0.00022698462, 0.56056887, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_iypfu"]
+bg_color = Color(1, 0.8139678, 0.619942, 0.63529414)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.5605729, 0.00022698462, 0.56056887, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_apjy4"]
 bg_color = Color(0.5294118, 0.14117648, 0.5294118, 0.3137255)
 border_width_left = 2
@@ -69,6 +105,54 @@ corner_radius_top_left = 3
 corner_radius_top_right = 3
 corner_radius_bottom_right = 3
 corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qpprf"]
+bg_color = Color(1, 0.8139678, 0.619942, 0.63529414)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.5605729, 0.00022698462, 0.56056887, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3xg78"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.5605729, 0.00022698462, 0.56056887, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_48y67"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.5605729, 0.00022698462, 0.56056887, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_084dp"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.5605729, 0.00022698462, 0.56056887, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_uo2fv"]
 atlas = ExtResource("3_6fi6k")
@@ -166,6 +250,7 @@ corner_radius_bottom_left = 4
 script = ExtResource("1_oo0fn")
 
 [node name="workshop" type="CanvasLayer" parent="." unique_id=652827108]
+visible = false
 
 [node name="book" type="Panel" parent="workshop" unique_id=1709720977]
 anchors_preset = -1
@@ -230,36 +315,53 @@ offset_left = 20.0
 offset_top = 15.0
 offset_right = 430.0
 offset_bottom = 50.0
+theme_override_fonts/font = ExtResource("1_ahhtf")
+theme_override_font_sizes/font_size = 22
 
 [node name="recipeicon" type="TextureRect" parent="workshop/book/rightpanel" unique_id=1382508571]
 layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
+offset_left = 185.0
+offset_top = 60.0
+offset_right = 265.0
+offset_bottom = 140.0
 
 [node name="recipedescription" type="Label" parent="workshop/book/rightpanel" unique_id=1636814531]
+custom_minimum_size = Vector2(10, 10)
 layout_mode = 0
-offset_right = 40.0
-offset_bottom = 23.0
+offset_left = 25.0
+offset_top = 150.0
+offset_right = 425.0
+offset_bottom = 215.0
+theme_override_fonts/font = ExtResource("1_ahhtf")
+theme_override_font_sizes/font_size = 22
+autowrap_mode = 2
 
 [node name="ingredientstitle" type="Label" parent="workshop/book/rightpanel" unique_id=1049049155]
 layout_mode = 0
-offset_right = 40.0
-offset_bottom = 23.0
+offset_left = 25.0
+offset_top = 230.0
+offset_right = 425.0
+offset_bottom = 260.0
+theme_override_fonts/font = ExtResource("1_ahhtf")
 
 [node name="ingredientsgrid" type="GridContainer" parent="workshop/book/rightpanel" unique_id=793752219]
 layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
+offset_left = 25.0
+offset_top = 270.0
+offset_right = 425.0
+offset_bottom = 365.0
+columns = 3
 
-[node name="craftbuttom" type="Button" parent="workshop/book/rightpanel" unique_id=295400406]
+[node name="craftbutton" type="Button" parent="workshop/book/rightpanel" unique_id=295400406]
 layout_mode = 0
-offset_right = 8.0
-offset_bottom = 8.0
-
-[node name="closebutton" type="Button" parent="workshop/book" unique_id=2086210565]
-layout_mode = 0
-offset_right = 8.0
-offset_bottom = 8.0
+offset_left = 125.0
+offset_top = 385.0
+offset_right = 340.0
+offset_bottom = 430.0
+theme_override_fonts/font = ExtResource("1_ahhtf")
+theme_override_styles/normal = SubResource("StyleBoxFlat_uxdf7")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_5357l")
+theme_override_styles/hover = SubResource("StyleBoxFlat_iypfu")
 
 [node name="playerstatus" type="Panel" parent="." unique_id=1405599530]
 anchors_preset = -1
@@ -317,6 +419,77 @@ theme_override_styles/fill = SubResource("StyleBoxFlat_eld54")
 step = 1.0
 value = 100.0
 show_percentage = false
+
+[node name="instructions" type="Panel" parent="." unique_id=200030050]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -222.5
+offset_top = -225.5
+offset_right = 222.5
+offset_bottom = 225.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_qpprf")
+
+[node name="title" type="Label" parent="instructions" unique_id=1660676377]
+layout_mode = 0
+offset_left = 95.5
+offset_top = 15.5
+offset_right = 359.5
+offset_bottom = 60.5
+theme_override_fonts/font = ExtResource("1_ahhtf")
+theme_override_font_sizes/font_size = 45
+text = "how to play!"
+
+[node name="instructionstext" type="RichTextLabel" parent="instructions" unique_id=173367304]
+layout_mode = 0
+offset_left = 25.0
+offset_top = 75.0
+offset_right = 416.5
+offset_bottom = 406.5
+theme_override_constants/paragraph_separation = 8
+theme_override_fonts/normal_font = ExtResource("1_ahhtf")
+theme_override_font_sizes/normal_font_size = 17
+theme_override_font_sizes/bold_font_size = 17
+theme_override_font_sizes/bold_italics_font_size = 17
+theme_override_font_sizes/italics_font_size = 17
+theme_override_font_sizes/mono_font_size = 17
+bbcode_enabled = true
+text = "[b]MOVEMENT[/b]
+WASD - Move
+Shift - Dash
+[b]COMBAT[/b]
+1 through 6 - Select spells
+Space - Cast selected spell
+check your mana when casting!
+[b]EXPLORATION[/b]
+E - Interact with objects
+I - Inventory
+explore the forest to discover new mushrooms
+watch out for enemies!
+[b]MUSHROOMS[/b]
+collect mushrooms throughout the forest
+different mushrooms can be used to unlock new spells
+[b]WORKSHOP[/b]
+visit the workbench to view your mushroom collection and unlock spells
+"
+
+[node name="closebutton" type="Button" parent="instructions" unique_id=2043793954]
+layout_mode = 1
+anchors_preset = -1
+offset_left = 180.5
+offset_top = 406.5
+offset_right = 268.0
+offset_bottom = 437.5
+theme_override_fonts/font = ExtResource("1_ahhtf")
+theme_override_font_sizes/font_size = 25
+theme_override_styles/normal = SubResource("StyleBoxFlat_3xg78")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_48y67")
+theme_override_styles/hover = SubResource("StyleBoxFlat_084dp")
+text = "close"
 
 [node name="spellbar" type="Control" parent="." unique_id=546080871]
 layout_mode = 3

@@ -5,13 +5,15 @@ extends CanvasLayer
 @onready var mushroomgrid: GridContainer = $inventorypanel/mushroomgrid
 @onready var slottemplate: TextureRect = $inventorypanel/mushroomgrid/slottemplate
 @onready var inventorypanel: Control = $inventorypanel
+@onready var instructions_panel: Panel = $instructions
+@onready var instructions_close_button: Button = $instructions/closebutton
 
 @onready var recipe_title: Label = $workshop/book/rightpanel/recipetitle
 @onready var recipe_icon: TextureRect = $workshop/book/rightpanel/recipeicon
 @onready var recipe_description: Label = $workshop/book/rightpanel/recipedescription
 @onready var ingredients_title: Label = $workshop/book/rightpanel/ingredientstitle
 @onready var ingredients_grid: GridContainer = $workshop/book/rightpanel/ingredientsgrid
-@onready var craft_button: Button = $workshop/book/rightpanel/craftbuttom
+@onready var craft_button: Button = $workshop/book/rightpanel/craftbutton
 
 @onready var info_panel: Control = $inventorypanel/mushroominfopanel
 @onready var info_name: Label = $inventorypanel/mushroominfopanel/mushroomname
@@ -24,6 +26,8 @@ extends CanvasLayer
 @onready var health_bar: ProgressBar = $playerstatus/healthbar
 @onready var mana_label: Label = $playerstatus/manalabel
 @onready var mana_bar: ProgressBar = $playerstatus/manabar
+
+var spell_to_purchase: String = ""
 
 @onready var spell_buttons: Array[Button] = [
 	$spellbar/fire,
@@ -89,8 +93,7 @@ func _ready():
 	inventorypanel.hide()
 	info_panel.hide()
 	workshop.hide()
-	ingredients_title.hide()
-	ingredients_grid.hide()
+	instructions_panel.hide()
 	craft_button.disabled = true
 	
 	for i in range(36):
@@ -105,7 +108,10 @@ func _ready():
 	MushroomManager.inventory_changed.connect(update_inventory)
 	
 	$inventorypanel/mushroominfopanel/closebutton.pressed.connect(_on_info_close_pressed)
-	$workshop/book/closebutton.pressed.connect(close_workshop)
+	instructions_close_button.pressed.connect(close_instructions)
+	
+	MushroomManager.inventory_changed.connect(_on_workshop_inventory_changed)
+	craft_button.pressed.connect(_on_craft_button_pressed)
 	
 	var player = get_tree().get_first_node_in_group("player")
 	
@@ -115,6 +121,9 @@ func _ready():
 		_on_player_stats_changed(player.current_health, player.max_health, player.current_mana, player.max_mana
 		)
 	
+	if not craft_button.pressed.is_connected(_on_craft_button_pressed):
+		craft_button.pressed.connect(_on_craft_button_pressed)
+		
 	for i in range(spell_buttons.size()):
 		spell_buttons[i].pressed.connect(select_spell.bind(i))
 	SpellManager.spells_changed.connect(update_spellbar)
@@ -122,6 +131,7 @@ func _ready():
 	update_spellbar()
 	update_inventory()
 	create_workshop_mushroom_grid()
+	create_spell_list()
 
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("inventory") and not event.is_echo():
@@ -300,10 +310,14 @@ func _unhandled_key_input(event: InputEvent) -> void:
 #workshop mush grid
 #-------------------
 func create_workshop_mushroom_grid():
+	for child in workshop_grid.get_children():
+		child.queue_free()
+		
 	var spritesheet = load("res://assets/images/collectables/sprites.png")
 	
 	for i in range(36):
 		var mushroom_type = "mushroom_" + str(i)
+		
 		var saved_item = MushroomManager.inventory.get(mushroom_type, {})
 		var common_amount = 0
 		var rare_amount = 0
@@ -321,7 +335,6 @@ func create_workshop_mushroom_grid():
 		slot.custom_minimum_size = Vector2(52, 52)
 		slot.ignore_texture_size = true
 		slot.stretch_mode = TextureButton.STRETCH_KEEP_ASPECT_CENTERED
-		slot.focus_mode = Control.FOCUS_NONE
 		
 		var atlas = AtlasTexture.new()
 		atlas.atlas = spritesheet
@@ -333,7 +346,6 @@ func create_workshop_mushroom_grid():
 			slot.modulate = Color(0.3, 0.3, 0.3, 1.0)
 			
 		workshop_grid.add_child(slot)
-		slot.pressed.connect(_on_workshop_mushroom_pressed.bind(i))
 		
 		var quantity = Label.new()
 		quantity.text = str(total_amount) if total_amount > 0 else ""
@@ -377,5 +389,75 @@ func _on_workshop_mushroom_pressed(index: int):
 	else:
 		common_amount = int(saved_item)
 		
-	print("Selected: ", details["name"])
-	print("Common: ", common_amount, " | Rare: ", rare_amount)
+	print("selected: ", details["name"])
+	print("common: ", common_amount, " | rare: ", rare_amount)
+
+func select_workshop_spell(spell_id: String):
+	spell_to_purchase = spell_id
+	
+	var spell = SpellManager.get_spell_data(spell_id)
+	
+	recipe_title.text = spell["name"].capitalize()
+	recipe_icon.texture = spell["icon"]
+	recipe_description.text = spell["description"]
+	
+	ingredients_title.text = "Available Spells"
+	
+	var total_mushrooms = 0
+	
+	for item in MushroomManager.inventory.values():
+		if item is Dictionary:
+			total_mushrooms += int(item.get("common", 0))
+			total_mushrooms += int(item.get("rare", 0))
+		else:
+			total_mushrooms += int(item)
+			
+	var cost = int(spell["mushroom_cost"])
+	
+	if SpellManager.is_unlocked(spell_id):
+		craft_button.text = "Already Unlocked"
+		craft_button.disabled = true
+	else:
+		craft_button.text = "unlock Spell - %d Mushrooms" % cost
+		craft_button.disabled = total_mushrooms < cost
+
+func _on_craft_button_pressed():
+	if spell_to_purchase == "":
+		return
+		
+	if SpellManager.purchase_spell(spell_to_purchase):
+		print("successfully unlocked ", spell_to_purchase)
+		
+		create_spell_list()
+		select_workshop_spell(spell_to_purchase)
+
+func _on_workshop_inventory_changed():
+	if spell_to_purchase != "":
+		select_workshop_spell(spell_to_purchase)
+
+func create_spell_list():
+	
+	for child in ingredients_grid.get_children():
+		child.queue_free()
+		
+	for spell_id in spell_ids:
+		var spell = SpellManager.get_spell_data(spell_id)
+		
+		var button = Button.new()
+		button.text = spell["name"].capitalize()
+		button.custom_minimum_size = Vector2(120, 35)
+		
+		if SpellManager.is_unlocked(spell_id):
+			button.text += "  (Unlocked)"
+			
+		ingredients_grid.add_child(button)
+		button.pressed.connect(select_workshop_spell.bind(spell_id))
+
+#-----------
+#insutctions panel
+#---------------
+func open_instructions():
+	instructions_panel.show()
+
+func close_instructions():
+	instructions_panel.hide()
