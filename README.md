@@ -1,6 +1,8 @@
 # veilweaver
 veilweaver is a godot 2d RPG where players explore a magical village, discover a forest, battle creatures, collect ingredients (and sell them!), and craft their own unique spells
 
+https://github.com/user-attachments/assets/1ab1f47a-a05f-4ee4-8bbf-8c3b66b9cdfd
+
 play here!!: https://evmaagca.itch.io/veilweaver
 
 game made with godot and gdscript!
